@@ -303,6 +303,7 @@ T = {
     "costume.hatter": ("Mad Hatter 2024\npartial costume & makeup", "Chapelier fou 2024\ncostume partiel & maquillage", "Sombrerero loco 2024\ntraje parcial y maquillaje", "Barreter boig 2024\nvestit parcial i maquillatge"),
     "other.p1": ("2026 (-1h)\nCreative makeup on friends", "2026 (-1h)\nMaquillage créatif sur des amis", "2026 (-1h)\nMaquillaje creativo a amigos", "2026 (-1h)\nMaquillatge creatiu a amics"),
     "other.p2": ("2026 (-1h)\npre-Halloween Thriller choreography", "2026 (-1h)\nChorégraphie Thriller pré-Halloween", "2026 (-1h)\nCoreografía de Thriller pre-Halloween", "2026 (-1h)\nCoreografia de Thriller pre-Halloween"),
+    "other.p13": ("2024 (-1h)\nEveryday clown", "2024 (-1h)\nClown de tous les jours", "2024 (-1h)\nPayaso de cada día", "2024 (-1h)\nPallasso de cada dia"),
     "other.p3": ("2020 (-1h)\nJapanese ceramic", "2020 (-1h)\nCéramique japonaise", "2020 (-1h)\nCerámica japonesa", "2020 (-1h)\nCeràmica japonesa"),
     "other.p4": ("2019 (3-4h)\nArteries", "2019 (3-4h)\nArtères", "2019 (3-4h)\nArterias", "2019 (3-4h)\nArtèries"),
     "other.p5": ("2019 (2-3h)\nInspired by the black paintings of Goya", "2019 (2-3h)\nInspiré des peintures noires de Goya", "2019 (2-3h)\nInspirado en las pinturas negras de Goya", "2019 (2-3h)\nInspirat en les pintures negres de Goya"),
