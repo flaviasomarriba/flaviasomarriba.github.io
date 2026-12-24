@@ -131,7 +131,7 @@ Il n'y a pas de légende. La taille, l'espacement et l'ombre se règlent dans `a
 Dans `source/build.py`, chercher `"prints"`.
 
 - `"tirages"` : un même tampon en plusieurs couleurs. Pour ajouter une couleur de Calçots, envoyer `other-calcots-6.webp` et remplacer `range(2, 6)` par `range(2, 7)`.
-- `("row", 300, ["mer", "meduse"])` : une rangée d'estampes, 300 est la hauteur maximale. Pour en ajouter une, écrire son nom dans une rangée, ou copier une ligne `("row", …)`.
+- `("row", 155, ["mer", "meduse", "fls", "cbs"])` : une rangée d'estampes, 155 est la hauteur maximale. Pour en ajouter une, écrire son nom dans une rangée, ou copier une ligne `("row", …)`.
 
 ## Changer l'ordre, ajouter ou retirer une partie
 

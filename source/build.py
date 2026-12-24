@@ -113,7 +113,7 @@ SECTIONS = {
         ("linz", [("carton", "linz", [f"linz-{n}" for n in range(1, 11)])]),
         ("earrings", [("objets", ["bo-clown", "bo-tubes", "bo-palette", "bo-lettre", "bo-cadre", "bo-livre"])]),
         ("prints", [("tirages", [("calcots", [f"calcots-{n}" for n in range(2, 6)]), ("calcotets", [f"calcotets-{n}" for n in range(1, 5)])]),
-                    ("row", 300, ["mer", "meduse"]), ("row", 260, ["fls", "cbs"]), ("row", 300, ["poisson", "visage"]), ("row", 420, ["sac"])]),
+                    ("row", 155, ["mer", "meduse", "fls", "cbs"]), ("row", 185, ["poisson", "visage", "sac"])]),
     ],
     # ---- Maquillage artistique. Archive : (image, légende) ; "p1" est "other.p1" dans textes.py
     "other": [

@@ -104,7 +104,7 @@ main{overflow-x:clip}
 .objets{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(44*var(--u)) calc(48*var(--u));padding-top:calc(10*var(--u))}
 .objets img{height:calc(120*var(--u));object-fit:contain;filter:drop-shadow(0 calc(4*var(--u)) calc(5*var(--u)) rgba(20,33,61,.2))}
 /* tampons en plusieurs couleurs : grande image, puis les tirages au choix */
-.tirages{display:flex;gap:calc(28*var(--u))}
+.tirages{display:flex;gap:calc(28*var(--u));max-width:calc(440*var(--u))} /* max-width : taille des deux tampons */
 .tirage{flex:1;min-width:0}
 .tirage>img{height:auto;aspect-ratio:1}
 .tirage>div{display:flex;gap:calc(8*var(--u));margin-top:calc(10*var(--u))}
@@ -177,9 +177,11 @@ main{overflow-x:clip}
   .mosaic img{margin-bottom:calc(7*var(--u))}
   .objets{grid-template-columns:repeat(2,1fr);gap:calc(34*var(--u)) calc(28*var(--u))}
   .objets img{height:calc(100*var(--u))}
-  .tirages{display:block}
-  .tirage+.tirage{margin-top:calc(26*var(--u))}
-  .tirages~.row{gap:calc(14*var(--u));margin-top:calc(26*var(--u))}
+  .tirages{gap:calc(18*var(--u))}
+  .tirage>div{gap:calc(5*var(--u))}
+  .tirage button{width:calc(28*var(--u));height:calc(34*var(--u))}
+  .tirages~.row{display:grid;grid-template-columns:repeat(4,1fr);align-items:center;gap:calc(22*var(--u)) calc(14*var(--u));margin-top:calc(26*var(--u))}
+  .tirages~.row>img{max-height:calc(110*var(--u));object-fit:contain;grid-column:span 2}
   .cap b{line-height:calc(22*var(--u));margin-bottom:calc(8*var(--u))}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
