@@ -161,7 +161,7 @@ POS["permissiontoact"]["1d8941"]["m"] = [122, 112, 220, 124]
 SLOT = {("permissiontoact", "e"): 112}
 # Hauteur de chaque page sur ordinateur : à augmenter si on ajoute quelque chose tout en bas
 END = {"koi": 4551, "tu_heal": 2480, "woodlight": 3644, "melissa": 2629, "permissiontoact": 3215, "abracadabra": 3253,
-       "whisphair": 2460, "aboutme": 1620}
+       "whisphair": 2460, "aboutme": 1327}
 
 
 class Page:
