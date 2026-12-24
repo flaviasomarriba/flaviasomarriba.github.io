@@ -151,7 +151,7 @@ HOME = [("koi", "a2dc0a", "a6f0d4"), ("melissa", "2941f4", "185dc4"), ("whisphai
 # Ruban jaune de l'accueil, projets hors études : (page, image, cadrage, largeur/hauteur de la photo)
 # Cadrage "50% 28%" : gauche-droite puis haut-bas (0% = haut, 100% = bas). Forme : 1 = carrée, plus de 1 = plus large.
 # Pour en ajouter un : une ligne ici et son titre "perso.<page>" dans textes.py.
-PERSO = [("other", "hi-be9b43", "50% 50%", 1.468), ("costume", "other-705b1b", "50% 28%", 1), ("atelier", "other-0697be", "50% 50%;object-fit:contain", 1)]
+PERSO = [("other", "hi-be9b43", "50% 50%", 1.468), ("costume", "other-705b1b", "50% 28%", 1), ("atelier", "other-visage", "50% 40%", 1)]
 # Hauteurs de départ corrigées à la main (le reste vient de positions.json)
 Y = {("aboutme", "b"): 296, ("aboutme", "c"): 535, ("aboutme", "title"): 91, ("tu_heal", "d"): 2154}
 # Largeurs maximales de quelques légendes (ordinateur, mobile)

@@ -127,8 +127,8 @@ main{overflow-x:clip}
   .home .g{height:calc(474*var(--u));top:calc(-25*var(--u));margin:0 var(--side) calc(-25*var(--u));flex:none}
   .perso{padding-left:calc(var(--side) + 44*var(--u))}
   .page>.title{margin-bottom:calc(40*var(--u))}
-  /* titre de l'accueil : `top` le monte ou le descend, centré à côté de la 2e rangée de projets */
-  .welcome{position:absolute;left:calc(44*var(--u));top:calc(338*var(--u));width:calc(360*var(--u));height:calc(135*var(--u));display:flex;align-items:center;font-size:calc(45*var(--u));line-height:calc(45*var(--u));font-weight:400;letter-spacing:calc(-.8*var(--u))}
+  /* titre de l'accueil : `top` le monte ou le descend, `left` le décale */
+  .welcome{position:absolute;left:calc(66*var(--u));top:calc(325*var(--u));width:calc(350*var(--u));font-size:calc(45*var(--u));line-height:calc(45*var(--u));font-weight:400;letter-spacing:calc(-.8*var(--u))}
   .card img{transition:opacity .3s ease-in-out}
   .card:hover img,.card:focus-visible img{opacity:.15}
   .flip:hover>img,.flip:focus>img{opacity:.01}

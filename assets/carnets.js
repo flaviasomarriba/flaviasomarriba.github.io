@@ -232,6 +232,11 @@
     if (!picks[k].matches(':hover,:focus-visible')) face(null);
   }
   $('.all').onclick = close;
+  // Un clic à côté du carnet le ferme (pas un glissement qui finit là)
+  let beside = false;
+  const empty = (e) => e.target === reader || e.target.matches('.stage, .book, .hint'); // .book : la moitié vide, sans page
+  reader.addEventListener('pointerdown', (e) => { beside = empty(e); });
+  reader.addEventListener('click', (e) => { if (beside && empty(e)) close(); });
 
   $('.prev').onclick = () => go(-1);
   $('.next').onclick = () => go(1);
@@ -244,7 +249,7 @@
 
   let drag = null;
   book.addEventListener('pointerdown', (e) => {
-    if (e.button || flight) return;
+    if (e.button || flight || e.target === book) return;
     finish();
     const r = book.getBoundingClientRect();
     drag = { x: e.clientX, right: single || e.clientX > r.left + r.width / 2, px: e.clientX, v: 0, time: e.timeStamp };
