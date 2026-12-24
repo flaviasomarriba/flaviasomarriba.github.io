@@ -105,7 +105,7 @@ HOME = [("koi", "a2dc0a", "a6f0d4"), ("melissa", "2941f4", "185dc4"), ("whisphai
         ("tu_heal", "78272d", "35de85"), ("other", "be9b43", "b92a63")]
 # Hauteurs de départ corrigées à la main (le reste vient de positions.json)
 Y = {("aboutme", "b"): 296, ("aboutme", "c"): 535, ("aboutme", "title"): 91, ("tu_heal", "d"): 2154}
-POS["hi"]["b92a63"] = {"d": [840, 0, 150, 90], "m": [20, 1620, 280, 42], "z": 1}
+POS["hi"]["b92a63"] = {"d": [840, 0, 150, 90], "m": [20, 1602, 290, 70], "z": 1}
 # Largeurs maximales de quelques légendes (ordinateur, mobile)
 WMAX = {"0a9a47": (196, 280), "75d597": (212, 280), "21a637": (228, 280), "91fc34": (195, 152), "571204": (238, 280)}
 POS["permissiontoact"]["1d8941"]["m"] = [122, 112, 220, 124]
@@ -316,7 +316,7 @@ class Page:
 <header class="head">
 <nav class="langs" aria-label="{self.t('ui.lang')}">{langs}</nav>
 <a class="logo" href="{self.url('hi')}"{cur(home)}><span>Flavia</span> Luna</a>
-<nav class="nav"><a href="{self.url('aboutme')}"{cur(self.page == 'aboutme')}>{self.t('nav.about')}</a><a href="{self.url('other')}"{cur(self.page == 'other')}>{e(self.t('nav.other'))}</a></nav>
+<nav class="nav"><a href="{self.url('aboutme')}"{cur(self.page == 'aboutme')}>{self.t('nav.about')}</a></nav>
 </header>
 {body}
 </body>

@@ -93,7 +93,7 @@ main{overflow-x:clip}
   .head{position:absolute}
   .logo{top:calc(4*var(--u));left:50%}
   .langs{left:50%;transform:translateX(-50%);top:calc(58*var(--u));gap:calc(20*var(--u));font-size:calc(20*var(--u))}
-  .nav{left:0;right:0;top:calc(90*var(--u));justify-content:space-around;padding:0 calc(16*var(--u));font-size:calc(22*var(--u))}
+  .nav{left:0;right:0;top:calc(90*var(--u));justify-content:center;font-size:calc(22*var(--u))}
   .page{display:flex;flex-direction:column;padding:calc(145*var(--u)) 0 calc(40*var(--u))}
   .b,.meta{position:relative;margin:0 calc(20*var(--u)) calc(32*var(--u));width:auto;min-height:0;padding:0;left:auto;top:auto;order:4}
   .title,.meta{order:1}

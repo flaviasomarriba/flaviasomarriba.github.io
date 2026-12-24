@@ -14,7 +14,6 @@ def same(s):
 T = {
     # ------------------------------------------------------------ commun
     "nav.about": ("About me", "À propos", "Sobre mí", "Sobre mi"),
-    "nav.other": ("Makeup & +", "Maquillage & +", "Maquillaje y +", "Maquillatge i +"),
     "ui.top": ("scroll to top", "haut de page", "volver arriba", "tornar a dalt"),
     "ui.prev": ("Previous image", "Image précédente", "Imagen anterior", "Imatge anterior"),
     "ui.next": ("Next image", "Image suivante", "Imagen siguiente", "Imatge següent"),
