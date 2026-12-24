@@ -99,8 +99,8 @@ SECTIONS = {
                                 ("347fe8", [368, 0, 384, 288], [61, 190, 300, 225])]),
             ("making", ["fd9809", "7700c6"])]),
         ("h26", [
-            ("over", 466, 304, [("528155", [88, 22, 259, 345], [0, 0, 140, 187]), ("d8f68f", [347, 22, 259, 345], [140, 0, 140, 187]),
-                                ("e80fdc", [-28, 0, 190, 392], [-8, 100, 99, 203]), ("a92314", [434, 130, 294, 420], [146, 95, 181, 258])]),
+            ("over", 392, 269, [("528155", [88, 22, 259, 345], [0, 0, 140, 187]), ("d8f68f", [347, 22, 259, 345], [140, 0, 140, 187]),
+                                ("e80fdc", [-28, 0, 190, 392], [-8, 65, 99, 203]), ("a92314", [434, 130, 294, 420], [146, 60, 181, 258])]),
             ("making", ["56c657", "89ef37"])]),
         ("h24", [("row", 427, ["6ab371"]), ("making", ["c93034", "91f9f3", "df748f"]), ("note", "h24b")]),
         ("hatter", [("row", 427, ["a6e6f4", "4fe185"]), ("making", ["8c8193", "1dc161", "0cd13d"])]),
@@ -114,7 +114,7 @@ SECTIONS = {
         # Dessins de Linz : other-linz-1 à other-linz-9. Pour un 10e dessin, écrire range(1, 11).
         ("linz", [("carton", "linz", [f"linz-{n}" for n in range(1, 10)])]),
         ("earrings", [("objets", ["bo-clown", "bo-tubes", "bo-palette", "bo-lettre", "bo-cadre", "bo-livre"])]),
-        ("prints", [("tirages", [("calcots", [f"calcots-{n}" for n in range(1, 6)]), ("calcotets", [f"calcotets-{n}" for n in range(1, 5)])]),
+        ("prints", [("tirages", [("calcots", [f"calcots-{n}" for n in range(2, 6)]), ("calcotets", [f"calcotets-{n}" for n in range(1, 5)])]),
                     ("row", 300, ["mer", "meduse"]), ("row", 260, ["fls", "cbs"]), ("row", 300, ["poisson", "visage"]), ("row", 420, ["sac"])]),
     ],
     # ---- Maquillage artistique. Archive : (image, légende) ; "p1" est "other.p1" dans textes.py
