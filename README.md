@@ -12,7 +12,7 @@ Site statique (HTML, CSS, un petit fichier JavaScript), publié avec GitHub Page
 
 ## Modifier le site
 
-Les 40 pages HTML sont fabriquées par un script. On modifie la source, puis on relance le script :
+Les 48 pages HTML sont fabriquées par un script. On modifie la source, puis on relance le script :
 
 | Pour changer… | Modifier |
 |---|---|
@@ -20,6 +20,8 @@ Les 40 pages HTML sont fabriquées par un script. On modifie la source, puis on 
 | une image | remplacer le fichier `.webp` du même nom dans `assets/img/` |
 | la position d'un élément | `source/positions.json` (`d` : ordinateur, `m` : mobile) |
 | l'ordre des blocs, une nouvelle page | `PAGES` dans `source/build.py` |
+| les pages Maquillage, Costume et Atelier | `SECTIONS` dans `source/build.py` |
+| les vignettes du ruban jaune de l'accueil | `PERSO` dans `source/build.py` |
 | les couleurs, les tailles | `assets/style.css` |
 
 ```

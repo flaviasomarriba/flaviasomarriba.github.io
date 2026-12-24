@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Fabrique toutes les pages HTML du site (10 pages x 4 langues).
+"""Fabrique toutes les pages HTML du site (12 pages x 4 langues).
 
     python3 source/build.py
 
 Textes      : source/textes.py
 Positions   : source/positions.json (d = ordinateur, sur une page large de 1024 ; m = mobile, sur 320)
-Mise en page: la variable PAGES ci-dessous
+Mise en page: les variables PAGES et SECTIONS ci-dessous
 """
 import hashlib
 import html
@@ -74,50 +74,59 @@ PAGES = {
         ("title", "a05319"), ("meta", "b91ed4"), ("text", "a", "a0531a"),
         ("beside", "b", "a0531a", "f8d5b0"), ("text", "c", "a0531a"), ("beside", "d", "6be4b6", "f088fd"),
     ],
+}
+# Pages en sections : titre à gauche, images à droite. Chaque section : (clé du titre dans textes.py, blocs).
+#   ("row", hauteur max, images)      images côte à côte, même hauteur, sans recadrage
+#   ("making", images)                pareil en plus petit, sous le mot « réalisation »
+#   ("figs", [(image, texte), ...])   images légendées, côte à côte (l'une sous l'autre sur mobile)
+#   ("over", hauteur, hauteur mobile, [(image, [x, y, l, h], [x, y, l, h] mobile), ...])  images superposées
+#   ("mosaic", images, (image, x %, y %, largeur %) posée par-dessus)
+#   ("note", texte)
+# Une section sans contenu n'est simplement pas écrite ici.
+SECTIONS = {
+    "costume": [
+        ("carnaval", [
+            ("over", 288, 415, [("705b1b", [0, 0, 192, 288], [0, 0, 136, 204]), ("d951d7", [201, 0, 192, 288], [144, 0, 136, 204]),
+                                ("347fe8", [368, 0, 384, 288], [61, 190, 300, 225])]),
+            ("making", ["fd9809", "7700c6"])]),
+        ("h26", [
+            ("over", 466, 304, [("528155", [88, 22, 259, 345], [0, 0, 140, 187]), ("d8f68f", [347, 22, 259, 345], [140, 0, 140, 187]),
+                                ("e80fdc", [-28, 0, 190, 392], [-8, 100, 99, 203]), ("a92314", [434, 130, 294, 420], [146, 95, 181, 258])]),
+            ("making", ["56c657", "89ef37"])]),
+        ("h24", [("row", 427, ["6ab371"]), ("making", ["c93034", "91f9f3", "df748f"]), ("note", "h24b")]),
+        ("hatter", [("row", 427, ["a6e6f4", "4fe185"]), ("making", ["8c8193", "1dc161", "0cd13d"])]),
+        ("pierrot", [("row", 427, ["544c2a", "d2b1cc"]), ("making", ["0953bd", "d0c3fa", "1a71f5"])]),
+        ("h22", [("row", 427, ["256456", "08916b"]), ("making", ["564767", "fd2f7a"])]),
+        ("crochet", [("figs", [("cff2bd", "crochet1")])]),
+    ],
+    "atelier": [
+        ("carnets", [("mosaic", ["fd4386", "142513", "b39feb", "984c4b", "bc650a", "d12e70", "ad21f6"], ("0697be", 24, 36, 17))]),
+    ],
     "other": [
-        ("group", [("h1", "title", "a111bc"), ("pic", "b39feb"), ("pic", "d12e70"), ("pic", "fd4386"), ("pic", "cff2bd"),
-                   ("text", "crochet", "91fc34"), ("pic", "142513"), ("pic", "ad21f6"), ("pic", "bc650a"),
-                   ("pic", "984c4b"), ("pic", "0697be")]),
-        ("group", [("h2", "h2", "544c28"), ("pic", "544c2a"), ("text", "pierrot", "5c3985"), ("pic", "d2b1cc"),
-                   ("pic", "0953bd"), ("pic", "d0c3fa"), ("pic", "1a71f5")]),
-        ("group", [("text", "carnaval", "e442ff"), ("pic", "705b1b"), ("pic", "d951d7"), ("pic", "347fe8"),
-                   ("box", "4b7412"), ("pic", "7700c6"), ("pic", "fd9809")]),
-        ("group", [("text", "h26", "4aac2a"), ("pic", "528155"), ("pic", "d8f68f"), ("pic", "e80fdc"), ("pic", "a92314"),
-                   ("pic", "56c657"), ("pic", "89ef37")]),
-        ("group", [("text", "h24", "113c09"), ("pic", "6ab371"), ("pic", "c93034"), ("pic", "91f9f3"), ("pic", "df748f"),
-                   ("text", "h24b", "571204")]),
-        ("group", [("text", "h22", "74aa58"), ("pic", "256456"), ("pic", "08916b"), ("pic", "564767"), ("pic", "fd2f7a")]),
-        ("group", [("text", "hatter", "107c80"), ("pic", "a6e6f4"), ("pic", "4fe185"), ("pic", "8c8193"), ("pic", "1dc161"),
-                   ("pic", "0cd13d")]),
-        ("group", [("h2", "h3", "50d6e4"), ("pic", "cca8ec"), ("text", "p1", "21a637"), ("pic", "f3768c"),
-                   ("text", "p2", "0a9a47"), ("pic", "2c615d"), ("text", "p3", "d1b1d7")], "stack"),
-        ("group", [("pic", "766850"), ("text", "p4", "6d3348"), ("pic", "65a015"), ("text", "p5", "75d597"),
-                   ("pic", "c0d012"), ("text", "p6", "01eef4")], "stack"),
-        ("group", [("pic", "20ec58"), ("text", "p7", "01dc89"), ("pic", "cc6e7b"), ("text", "p8", "aa8c45"),
-                   ("pic", "39d561"), ("text", "p9", "7ad0c9")], "stack"),
-        ("group", [("pic", "ce4bb9"), ("text", "p10", "cf8893"), ("pic", "931696"), ("text", "p11", "81d0bf"),
-                   ("pic", "533c2f"), ("text", "p12", "3619d2")], "stack"),
-        ("text", "more", "1df334"),
+        ("archive", [
+            ("figs", [("cca8ec", "p1"), ("f3768c", "p2"), ("2c615d", "p3")]),
+            ("figs", [("766850", "p4"), ("65a015", "p5"), ("c0d012", "p6")]),
+            ("figs", [("20ec58", "p7"), ("cc6e7b", "p8"), ("39d561", "p9")]),
+            ("figs", [("ce4bb9", "p10"), ("931696", "p11"), ("533c2f", "p12")]),
+            ("note", "more")]),
     ],
 }
 # Accueil : (page, id de l'image, id du texte)
 HOME = [("koi", "a2dc0a", "a6f0d4"), ("melissa", "2941f4", "185dc4"), ("whisphair", "bd8102", "ed9a67"),
         ("permissiontoact", "b32b8e", "bf2aec"), ("woodlight", "fa87a3", "ed9746"), ("abracadabra", "882b3b", "8a5c6e"),
         ("tu_heal", "78272d", "35de85")]
-# Ruban jaune de l'accueil, projets hors études : (clé du titre, page, ancre, image, cadrage)
-# Pour en ajouter un : une ligne ici et son titre "perso.<clé>" dans textes.py.
-# "textile" mène aux costumes de la page maquillage tant que sa propre page n'existe pas.
-PERSO = [("makeup", "other", "", "hi-be9b43", "22% 50%"),
-         ("textile", "other", "#costumes", "other-705b1b", "50% 30%")]
+# Ruban jaune de l'accueil, projets hors études : (page, image, cadrage, largeur/hauteur de la photo)
+# Pour en ajouter un : une ligne ici et son titre "perso.<page>" dans textes.py.
+PERSO = [("other", "hi-be9b43", "50% 50%", 1.468), ("costume", "other-705b1b", "50% 28%", 1), ("atelier", "other-b39feb", "100% 0%", 1)]
 # Hauteurs de départ corrigées à la main (le reste vient de positions.json)
 Y = {("aboutme", "b"): 296, ("aboutme", "c"): 535, ("aboutme", "title"): 91, ("tu_heal", "d"): 2154}
 # Largeurs maximales de quelques légendes (ordinateur, mobile)
-WMAX = {"0a9a47": (196, 280), "75d597": (212, 280), "21a637": (228, 280), "91fc34": (195, 152), "571204": (238, 280)}
+WMAX = {}
 POS["permissiontoact"]["1d8941"]["m"] = [122, 112, 220, 124]
 # Hauteur réservée à un texte, quand il est plus court que dans la version d'origine
 SLOT = {("permissiontoact", "e"): 112}
 END = {"koi": 4551, "tu_heal": 2480, "woodlight": 3644, "melissa": 2629, "permissiontoact": 3215, "abracadabra": 3253,
-       "whisphair": 2460, "aboutme": 1327, "other": 7120}
+       "whisphair": 2460, "aboutme": 1327}
 
 
 class Page:
@@ -157,12 +166,11 @@ class Page:
     # --- éléments
     def pic(self, i, cls="", style="", link=None, lazy=True, alt=None):
         self.img_no += 1
-        w, h = SIZES[f"{self.page}-{i}"]
+        name = f"{'other' if self.page in SECTIONS else self.page}-{i}"
+        w, h = SIZES[name]
         alt = alt if alt is not None else f"{self.name} – {self.img_no}"
         lz = ' loading="lazy"' if lazy else ""
-        if i == "08916b":
-            style += ";object-position:50% 22%"
-        im = (f'<img class="{cls}" style="{style}" src="{self.up}assets/img/{self.page}-{i}.webp" '
+        im = (f'<img class="{cls}" style="{style}" src="{self.up}assets/img/{name}.webp" '
               f'width="{w}" height="{h}" alt="{html.escape(alt)}"{lz} decoding="async">')
         if link:
             im = im.replace(f'class="{cls}" style="{style}" ', "")
@@ -206,8 +214,7 @@ class Page:
             return self.video(item[2], cls, css)
         s = self.t(f"{self.page}.{a}")
         if kind in ("h1", "h2"):
-            anchor = ' id="costumes"' if (self.page, a) == ("other", "h2") else ""
-            return f'<{kind}{anchor} class="{cls} h2" style="{css}">{html.escape(s, quote=False).replace(chr(10), "<br>")}</{kind}>'
+            return f'<{kind} class="{cls} h2" style="{css}">{html.escape(s, quote=False).replace(chr(10), "<br>")}</{kind}>'
         return f'<div class="{cls} text" style="{css}">{self.rich(s)}</div>'
 
     def block_y(self, b):
@@ -268,6 +275,42 @@ class Page:
         out.append(f'<a class="totop" href="#top">{self.t("ui.top")}</a>')
         return f'<main class="page" style="--y0:{ys[0]}">\n' + "\n".join(out) + "\n</main>"
 
+    def sections(self):
+        ratio = lambda i: round(SIZES[f"other-{i}"][0] / SIZES[f"other-{i}"][1], 4)
+        t = lambda k: self.t(f"{self.page}.{k}")
+
+        def row(ids, cap, cls=""):
+            ims = "".join(self.pic(i, "", f"--r:{ratio(i)}") for i in ids)
+            return f'<div class="row {cls}" style="--max:{round(cap * sum(map(ratio, ids)) + 9 * (len(ids) - 1))}">{ims}</div>'
+
+        def block(b):
+            kind = b[0]
+            if kind == "row":
+                return row(b[2], b[1])
+            if kind == "making":
+                return f'<h3 class="sc">{self.t("ui.making")}</h3>' + row(b[1], 185, "small")
+            if kind == "figs":
+                cap = round(300 * sum(ratio(i) for i, _ in b[1]) + 9 * (len(b[1]) - 1))
+                return f'<div class="row figs" style="--max:{cap}">' + "".join(
+                    f'<figure style="--r:{ratio(i)}">{self.pic(i)}<figcaption>{self.rich(t(k))}</figcaption></figure>' for i, k in b[1]) + "</div>"
+            if kind == "over":
+                ims = "".join(self.pic(i, "f", "--x:{};--y:{};--w:{};--h:{};--mx:{};--my:{};--mw:{};--mh:{}".format(*d, *m)) for i, d, m in b[3])
+                return f'<div class="over" style="--s:{b[1]};--gh:{b[2]}">{ims}</div>'
+            if kind == "mosaic":
+                i, x, y, w = b[2]
+                return ('<div class="mosaic">' + "".join(self.pic(j) for j in b[1])
+                        + self.pic(i, "sticker", f"left:{x}%;top:{y}%;width:{w}%") + "</div>")
+            return f'<div class="note">{self.rich(t(b[1]))}</div>'
+
+        out = [f'<h1 class="b title" style="--x:352;--w:648;--s:0">{html.escape(self.t("perso." + self.page))}</h1>',
+               f'<div class="meta" style="--y:128;--w:318"><p class="sc">{self.t("perso.sub")}</p></div>']
+        for key, blocks in SECTIONS[self.page]:
+            head, _, sub = html.escape(t(key), quote=False).partition("\n")
+            sub = f"<p>{sub.replace(chr(10), ' ')}</p>" if sub else ""
+            out.append(f'<section class="sec"><header><h2 class="h2">{head}</h2>{sub}</header><div>' + "".join(map(block, blocks)) + "</div></section>")
+        out.append(f'<a class="totop" href="#top">{self.t("ui.top")}</a>')
+        return '<main class="page" style="--y0:100">\n' + "\n".join(out) + "\n</main>"
+
     def home(self):
         P = POS["hi"]
         out = [f'<h1 class="welcome">{self.t("hi.welcome")}</h1>']
@@ -282,21 +325,22 @@ class Page:
                        f'<span class="f cap" style="--x:{r[0]};--y:{r[1]};--w:{r[2]};--h:{r[3]};--mx:{n[0]};--my:{n[1]};--mw:{min(n[2], 316 - n[0])};--mh:{n[3]};z-index:{z}">'
                        f'<b>{title}</b>{sub}</span></a>')
         polaroids = []
-        for key, page, anchor, img, crop in PERSO:
+        for page, img, crop, ratio in PERSO:
             w, h = SIZES[img]
-            polaroids.append(f'<a class="polaroid" href="{self.url(page)}{anchor}"><img src="{self.up}assets/img/{img}.webp" width="{w}" height="{h}" '
-                             f'style="object-position:{crop}" alt="" decoding="async"><b>{self.t("perso." + key)}</b></a>')
+            polaroids.append(f'<a class="polaroid" style="--r:{ratio}" href="{self.url(page)}"><img src="{self.up}assets/img/{img}.webp" '
+                             f'width="{w}" height="{h}" style="object-position:{crop}" alt="" decoding="async"><b>{self.t("perso." + page)}</b></a>')
         band = (f'<section class="perso"><div><h2>{self.t("perso.title")}</h2><p class="sc">{self.t("perso.sub")}</p></div>'
                 f'<div class="polaroids">\n' + "\n".join(polaroids) + "\n</div></section>")
         return '<main class="home"><div class="g">\n' + "\n".join(out) + f"\n</div>\n{band}\n</main>"
 
     def render(self):
         home = self.page == "hi"
-        plain = re.sub(r"<[^>]+>", "", T[("other" if self.page == "other" else self.page) + ".title"][self.n]).replace("\n", " ") if not home else ""
-        plain = {"abracadabra": "Abracadabra", "koi": "Ballad of a Frog", "other": T["hi.other.t"][self.n]}.get(self.page, plain)
+        title_key = f"perso.{self.page}" if self.page in SECTIONS else f"{self.page}.title"
+        plain = re.sub(r"<[^>]+>", "", T[title_key][self.n]).replace("\n", " ") if not home else ""
+        plain = {"abracadabra": "Abracadabra", "koi": "Ballad of a Frog"}.get(self.page, plain)
         self.name = plain or "Flavia Luna"
         title = f"{plain} – Flavia Luna" if plain else "Flavia Luna – Portfolio"
-        body = self.home() if home else self.body()
+        body = self.home() if home else self.sections() if self.page in SECTIONS else self.body()
         desc = self.t("ui.desc")
         if f"{self.page}.a" in T or self.page == "koi":
             s = T.get(f"{self.page}.a", T["koi.intro"])[self.n].split("\n\n")
@@ -355,12 +399,12 @@ VERSION = hashlib.md5((ROOT / "assets/style.css").read_bytes() + (ROOT / "assets
 if __name__ == "__main__":
     n = 0
     for lang in LANGS:
-        for page in ["hi", *PAGES]:
+        for page in ["hi", *PAGES, *SECTIONS]:
             p = Page(page, lang)
             d = ROOT / ("" if lang == "en" else lang) / ("" if page == "hi" else page)
             d.mkdir(parents=True, exist_ok=True)
             (d / "index.html").write_text(p.render())
             n += 1
-    urls = "".join(f"<url><loc>{SITE}{'' if l == 'en' else l + '/'}{'' if p == 'hi' else p + '/'}</loc></url>\n" for l in LANGS for p in ["hi", *PAGES])
+    urls = "".join(f"<url><loc>{SITE}{'' if l == 'en' else l + '/'}{'' if p == 'hi' else p + '/'}</loc></url>\n" for l in LANGS for p in ["hi", *PAGES, *SECTIONS])
     (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
     print(n, "pages")
