@@ -87,6 +87,7 @@ main{overflow-x:clip}
 
 /* pages en sections : costume, atelier, maquillage */
 .sec{display:grid;grid-template-columns:calc(328*var(--u)) calc(648*var(--u));margin:0 calc(24*var(--u)) calc(64*var(--u))}
+.sec header.cache{height:0;margin:0;overflow:hidden}
 .sec header p{max-width:calc(290*var(--u));margin-top:calc(4*var(--u));font-style:italic;font-weight:400;font-size:calc(19*var(--u));line-height:calc(21*var(--u))}
 .sec h3{margin:calc(12*var(--u)) 0 calc(4*var(--u));font-size:calc(19*var(--u))}
 .row{display:flex;gap:calc(9*var(--u));max-width:calc(var(--max)*var(--u))}

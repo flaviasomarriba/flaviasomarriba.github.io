@@ -371,10 +371,12 @@ class Page:
         out = [f'<h1 class="b title" style="--x:352;--w:648;--s:0">{html.escape(self.t("perso." + self.page))}</h1>',
                f'<div class="meta" style="--y:128;--w:318"><p class="sc">{self.t("perso.sub")}</p></div>']
         for key, blocks in SECTIONS[self.page]:
+            # le carton porte déjà son titre : celui de gauche n'est gardé que pour les lecteurs d'écran
+            hidden = ' class="cache"' if blocks[0][0] == "carton" else ""
             head, _, sub = html.escape(t(key), quote=False).partition("\n")
             sub = f"<p>{sub.replace(chr(10), ' ')}</p>" if sub else ""
             large = " large" if blocks[0][0] == "carnets" else ""  # les carnets prennent toute la largeur
-            out.append(f'<section class="sec{large}"><header><h2 class="h2">{head}</h2>{sub}</header><div>' + "".join(map(block, blocks)) + "</div></section>")
+            out.append(f'<section class="sec{large}"><header{hidden}><h2 class="h2">{head}</h2>{sub}</header><div>' + "".join(map(block, blocks)) + "</div></section>")
         out.append(f'<a class="totop" href="#top">{self.t("ui.top")}</a>')
         return '<main class="page" style="--y0:100">\n' + "\n".join(out) + "\n</main>"
 
