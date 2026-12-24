@@ -25,6 +25,18 @@
     });
   }
 
+  // Tampons : choisir un tirage change la grande image.
+  document.querySelectorAll('.tirage').forEach((t) => {
+    const big = t.querySelector('img'), all = [...t.querySelectorAll('button')];
+    const show = (b) => {
+      big.src = b.firstChild.src;
+      all.forEach((o) => o.setAttribute('aria-pressed', o === b));
+    };
+    all.forEach((b) => { b.onclick = () => show(b); });
+    big.style.cursor = 'pointer';
+    big.onclick = () => show(all[(all.findIndex((b) => b.getAttribute('aria-pressed') === 'true') + 1) % all.length]);
+  });
+
   document.querySelectorAll('.slides').forEach((s) => {
     const track = s.querySelector('.track'), n = track.children.length, count = s.querySelector('.count');
     const at = () => Math.round(track.scrollLeft / track.clientWidth);

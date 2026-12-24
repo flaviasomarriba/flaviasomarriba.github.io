@@ -1,0 +1,96 @@
+/* Carnets de la page Atelier. Réglages à changer : les cinq lignes ci-dessous.
+   Les couleurs, les périodes et les pages de chaque carnet sont dans source/build.py, à CARNETS. */
+.carnets,.lecteur{
+  --hauteur:min(44vh,29vw);   /* hauteur des carnets sur ordinateur */
+  --hauteur-mobile:min(49vw,240px);
+  --planche:#f4f2ee;          /* couleur de la planche de l'étagère */
+  --dernier:38deg;            /* angle du dernier carnet : 90deg = de côté, 0deg = de face */
+  --vitesse:.6s;              /* durée du pivotement au survol */
+}
+.sec.large{display:block}
+.carnets{margin-top:calc(24*var(--u))}
+.carnets .aide-carnets{margin-top:calc(14*var(--u));font-style:italic;font-size:calc(19*var(--u));line-height:calc(21*var(--u));text-align:center;text-wrap:balance}
+.carnets .bientot{position:absolute;left:14%;top:42%;width:62%;font-style:italic;font-size:calc(.1*var(--w));line-height:1.2}
+/* Un carnet sur l'étagère */
+.carnets .shelf{list-style:none}
+.carnets .pick{position:relative;padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:0;text-align:left;cursor:pointer}
+.carnets .pick:focus-visible{outline:2px solid var(--ink);outline-offset:7px}
+.carnets .gone{visibility:hidden}
+/* Couverture : --c couleur, --t texte, --b élastique ou dos */
+:is(.carnets,.lecteur) .cover{position:relative;width:100%;height:100%;overflow:hidden;background:var(--c);color:var(--t);border-radius:0 6px 6px 0}
+:is(.carnets,.lecteur) .cover::before{content:"";position:absolute;inset:0 auto 0 86%;width:3.2%;background:var(--b)}
+:is(.carnets,.lecteur) .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,33,61,.16),rgba(20,33,61,.04) 5%,transparent 13%)}
+:is(.carnets,.lecteur) .cover.back::before{inset:0 auto 0 11%}
+:is(.carnets,.lecteur) .cover.cloth::before{inset:0 auto 0 0;width:9%}
+:is(.carnets,.lecteur) .cover.back.cloth::before{inset:0 0 0 auto}
+:is(.carnets,.lecteur) .cover.back{border-radius:6px 0 0 6px}
+:is(.carnets,.lecteur) .cover.back::after{transform:scaleX(-1)}
+:is(.carnets,.lecteur) .cover p{position:absolute;left:14%;top:9%;font-size:calc(.128*var(--w));line-height:1.14;letter-spacing:0}
+:is(.carnets,.lecteur) .cover small{font-size:.78em}
+:is(.carnets,.lecteur) .cover .sign{position:absolute;left:14%;bottom:7.5%;width:42%;fill:var(--n)}
+
+/* Étagère vue de côté : --a angle du carnet (90 = le dos, 0 = la couverture), --d épaisseur */
+@property --a{syntax:"<angle>";inherits:true;initial-value:90deg}
+.carnets .shelf{display:flex;align-items:flex-end;gap:3px;width:100%;padding-left:var(--lead,0);position:relative;padding-bottom:10px;--H:var(--hauteur)}
+.carnets .shelf::after{content:"";position:absolute;inset:auto 0 0;height:10px;background:var(--planche);box-shadow:0 12px 16px -10px rgba(20,33,61,.22)}
+.carnets li{--h:calc(var(--H)*var(--k));--w:calc(var(--h)*var(--r));--d:calc(var(--h)*var(--deep));flex:none;display:block;border:0;box-shadow:none;transition:padding .6s cubic-bezier(.3,.7,.2,1)}
+/* chaque carnet tourné de face prend la même place, pour que la souris reste toujours sur celui qu'elle a choisi */
+.carnets li:has(.facing){padding-right:calc(var(--room) - var(--w) + var(--d))}
+.carnets .pick{--a:90deg;display:block;width:calc(var(--d)*sin(var(--a)) + var(--w)*cos(var(--a)));height:var(--h);perspective:1900px;perspective-origin:50% 45%;transition:--a var(--vitesse) cubic-bezier(.3,.7,.2,1)}
+.carnets .pick.third{--a:var(--dernier)}
+.carnets .pick.facing{--a:0deg}
+.carnets .turn{position:absolute;inset:0;transform-style:preserve-3d;transform:translateX(calc(var(--d)*sin(var(--a)))) rotateY(var(--a));transform-origin:0 50%}
+.carnets .cover,.carnets .spine{position:absolute;left:0;top:0;height:var(--h)}
+.carnets .cover{backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:0 4px 4px 0;box-shadow:none}
+.carnets .facing .cover{box-shadow:3px 0 0 #f7f3ea,4px 0 0 #d3ccbd,8px 2px 14px rgba(20,33,61,.22)}
+.carnets .spine{display:grid;place-items:center;width:var(--d);background:var(--c);color:var(--t);transform-origin:100% 50%;transform:translateX(calc(var(--d)*sin(var(--a)) - var(--d))) rotateY(calc(var(--a) - 90deg));border-radius:2px}
+.carnets .cloth .spine{background:var(--b);color:var(--s,var(--t))}
+.carnets .spine::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,33,61,.17),transparent 24% 74%,rgba(20,33,61,.13));border-radius:2px}
+.carnets .spine span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font-size:calc(.054*var(--H));line-height:1}
+.carnets .spine small{font-size:.8em;margin-block-start:0;margin-inline-start:.7em}
+
+.lecteur{position:fixed;inset:0;z-index:600;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;background:var(--bg);font:500 18px/1.35 Bask,Baskerville,Georgia,serif;letter-spacing:0}
+.lecteur[hidden]{display:none}
+.lecteur.clear{background:none}
+.lecteur img{width:auto;height:auto;pointer-events:none}
+body.lecture-carnet{overflow:hidden}
+.lecteur .stage{perspective:2200px;perspective-origin:50% 30%}
+.lecteur .book{position:relative;width:calc(2*var(--w));height:var(--h);transform-style:preserve-3d;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;outline:0}
+.lecteur .book.held{cursor:grabbing}
+.lecteur .book:focus-visible .side:not(:empty){outline:2px dashed rgba(20,33,61,.45);outline-offset:6px}
+.lecteur .side,.lecteur .leaf{position:absolute;top:0;height:100%}
+.lecteur .side{width:var(--w);overflow:hidden}
+.lecteur .side.l{left:0}.lecteur .side.r{left:50%}
+.lecteur .side:empty{visibility:hidden}
+/* épaisseur du bloc de pages */
+.lecteur .edge{position:absolute;top:4px;bottom:-5px;width:var(--w);border-radius:6px;background:repeating-linear-gradient(90deg,#ddd6c6 0 1px,#f7f3ea 1px 3px);box-shadow:0 16px 36px rgba(20,33,61,.2),0 3px 8px rgba(20,33,61,.14)}
+.lecteur .edge.l{left:calc(-1*var(--el))}.lecteur .edge.r{right:calc(-1*var(--er))}
+.lecteur .shade{position:absolute;inset:0;pointer-events:none;background:#14213d;opacity:0}
+
+.lecteur .leaf{left:50%;width:0;transform-style:preserve-3d;pointer-events:none}
+.lecteur .strip{position:absolute;top:0;height:100%;width:var(--s);transform-origin:0 50%;transform-style:preserve-3d}
+.lecteur .cut{position:absolute;inset:0 -.6px 0 0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.lecteur .cut.back{transform:rotateY(180deg);inset:0 0 0 -.6px}
+.lecteur .cut>.face{position:absolute;top:0}
+
+.lecteur .face{position:relative;width:var(--w);height:var(--h)}
+.lecteur .sheet{position:absolute;inset:0;overflow:hidden;background:#fdfbf6;border-radius:0 6px 6px 0}
+.lecteur .l>.sheet{border-radius:6px 0 0 6px}
+.lecteur .sheet::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(20,33,61,.24),rgba(20,33,61,.07) 5%,transparent 14%)}
+.lecteur .l>.sheet::after{transform:scaleX(-1)}
+.lecteur .sheet.lining{background:var(--c)}
+.lecteur .scan{width:100%;height:100%}
+
+.lecteur .bar{display:flex;align-items:center;gap:16px;margin-top:26px}
+.lecteur .bar button,.lecteur .all{border:0;background:none;color:inherit;cursor:pointer}
+.lecteur .bar button{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:var(--ink);color:#fff}
+.lecteur .bar button:hover:not(:disabled){background:var(--accent)}
+.lecteur .bar button:disabled{opacity:.22;cursor:default}
+.lecteur .bar button:focus-visible,.lecteur .all:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.lecteur .bar svg{width:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.lecteur .bar output{min-width:6.5em;text-align:center}
+.lecteur .all{margin-bottom:20px;padding:8px 6px;font:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.lecteur .all:hover{text-decoration-color:var(--accent);text-decoration-thickness:2px}
+.lecteur .hint{margin-top:2px;padding:0 20px;text-align:center;font-style:italic}
+@media(max-width:700px){.carnets .shelf{--H:var(--hauteur-mobile);gap:2px}}
+@media(prefers-reduced-motion:reduce){.carnets *{transition:none}}

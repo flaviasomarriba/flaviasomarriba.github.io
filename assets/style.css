@@ -99,6 +99,22 @@ main{overflow-x:clip}
 .mosaic{columns:3;column-gap:calc(9*var(--u))}
 .mosaic img{height:auto;margin-bottom:calc(9*var(--u));break-inside:avoid}
 
+/* objets détourés (boucles d'oreilles) : colonnes, espacement, ombre légère */
+.objets{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(44*var(--u)) calc(48*var(--u));padding-top:calc(10*var(--u))}
+.objets img{height:calc(184*var(--u));object-fit:contain;filter:drop-shadow(0 calc(4*var(--u)) calc(5*var(--u)) rgba(20,33,61,.2))}
+/* tampons en plusieurs couleurs : grande image, puis les tirages au choix */
+.tirages{display:flex;gap:calc(28*var(--u))}
+.tirage{flex:1;min-width:0}
+.tirage>img{height:auto;aspect-ratio:1}
+.tirage>div{display:flex;gap:calc(8*var(--u));margin-top:calc(10*var(--u))}
+.tirage button{width:calc(40*var(--u));height:calc(46*var(--u));padding:0 0 calc(6*var(--u));border:0;border-bottom:calc(1.5*var(--u)) solid transparent;background:none;cursor:pointer}
+.tirage button[aria-pressed=true]{border-color:var(--ink)}
+.tirage button:hover{border-color:var(--accent)}
+.tirages~.row{margin-top:calc(36*var(--u));gap:calc(28*var(--u))}
+/* image avec sa légende à droite (À propos) */
+.legende img{height:calc(var(--h)*var(--u))}
+.legende figcaption{position:absolute;left:calc(100% + 16*var(--u));bottom:calc(100% - var(--h)*var(--u));white-space:nowrap;font-size:calc(20*var(--u));line-height:calc(21*var(--u))}
+
 .js .b,.js .g,.js .sec,.js .meta{transition:opacity .7s ease-out}
 .js .wait{opacity:0}
 
@@ -160,6 +176,13 @@ main{overflow-x:clip}
   .over{height:calc(var(--gh)*var(--u))}
   .mosaic{columns:2;column-gap:calc(7*var(--u))}
   .mosaic img{margin-bottom:calc(7*var(--u))}
+  .objets{grid-template-columns:repeat(2,1fr);gap:calc(34*var(--u)) calc(28*var(--u))}
+  .objets img{height:calc(140*var(--u))}
+  .tirages{display:block}
+  .tirage+.tirage{margin-top:calc(26*var(--u))}
+  .tirages~.row{gap:calc(14*var(--u));margin-top:calc(26*var(--u))}
+  .legende img{height:auto}
+  .legende figcaption{position:static;margin-top:calc(8*var(--u))}
   .cap b{line-height:calc(22*var(--u));margin-bottom:calc(8*var(--u))}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

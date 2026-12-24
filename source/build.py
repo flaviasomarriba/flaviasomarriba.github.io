@@ -25,6 +25,7 @@ POS = json.loads((ROOT / "source/positions.json").read_text())
 #   ("pic", id) ("video", id, id YouTube) ("slides", id, nombre d'images)
 #   ("group", [éléments], options)         éléments placés librement ; "stack" = empilés sur mobile
 #   ("beside", clé, id texte, id image)    texte avec une image à sa droite
+#   ("legende", clé, id image)             image avec une petite légende à sa droite
 PAGES = {
     "koi": [
         ("title", "f6e730"), ("meta", "f6e732"), ("text", "intro", "f6e731", "after"),
@@ -73,6 +74,7 @@ PAGES = {
     "aboutme": [
         ("title", "a05319"), ("meta", "b91ed4"), ("text", "a", "a0531a"),
         ("beside", "b", "a0531a", "f8d5b0"), ("text", "c", "a0531a"), ("beside", "d", "6be4b6", "f088fd"),
+        ("legende", "style", "style"),
     ],
 }
 # Pages en sections : titre à gauche, images à droite. Chaque section : (clé du titre dans textes.py, blocs).
@@ -82,6 +84,9 @@ PAGES = {
 #   ("over", hauteur, hauteur mobile, [(image, [x, y, l, h], [x, y, l, h] mobile), ...])  images superposées
 #   ("mosaic", images)                en colonnes, sans recadrage
 #   ("carton", textes, images)       carton à dessins qu'on ouvre et qu'on feuillette (assets/carton.css et carton.js)
+#   ("carnets",)                      l'étagère de carnets, décrite dans CARNETS (assets/carnets.css et carnets.js)
+#   ("objets", images)               objets détourés, espacés régulièrement, sans légende
+#   ("tirages", [(texte, images), ...])  un même tampon en plusieurs couleurs : on choisit le tirage sous l'image
 #   ("note", texte)
 # Une section sans contenu n'est simplement pas écrite ici.
 # Une image s'écrit sans "other-" ni ".webp" : "705b1b" est assets/img/other-705b1b.webp.
@@ -105,9 +110,12 @@ SECTIONS = {
     ],
     # ---- Atelier
     "atelier": [
+        ("carnets", [("carnets",)]),
         # Dessins de Linz : other-linz-1 à other-linz-9. Pour un 10e dessin, écrire range(1, 11).
         ("linz", [("carton", "linz", [f"linz-{n}" for n in range(1, 10)])]),
-        ("earrings", [("row", 330, ["0697be"])]),
+        ("earrings", [("objets", ["bo-clown", "bo-tubes", "bo-palette", "bo-lettre", "bo-cadre", "bo-livre"])]),
+        ("prints", [("tirages", [("calcots", [f"calcots-{n}" for n in range(1, 6)]), ("calcotets", [f"calcotets-{n}" for n in range(1, 5)])]),
+                    ("row", 300, ["mer", "meduse"]), ("row", 260, ["fls", "cbs"]), ("row", 300, ["poisson", "visage"]), ("row", 420, ["sac"])]),
     ],
     # ---- Maquillage artistique. Archive : (image, légende) ; "p1" est "other.p1" dans textes.py
     "other": [
@@ -121,6 +129,23 @@ SECTIONS = {
         ("drawings", [("mosaic", ["fd4386", "142513", "b39feb", "984c4b", "bc650a", "d12e70", "ad21f6"])]),
     ],
 }
+# Carnets de l'étagère, du plus ancien au plus récent (dans Atelier, bloc "carnets").
+#   periode   écrite sur la couverture et sur le dos ; numero seulement si deux carnets ont la même période
+#   pages     images de assets/img, sans "other-" ni ".webp". Liste vide = carnet marqué « à venir », qui ne s'ouvre pas.
+#             Chaque page a sa description dans textes.py : "atelier.carnet6-1"
+#   couleur, dos (dos toilé ou élastique), texte (sur la couverture), texte_dos (sur le dos toilé), encre (son nom)
+#   toile     True = dos toilé, False = élastique
+#   nom       version de son nom écrit à la main : "a", "b" ou "c" (source/signatures.svg)
+#   format    largeur divisée par hauteur ; taille : 1 = le plus grand ; epaisseur : 0.12 = fin, 0.18 = épais
+CARNETS = [
+    dict(periode="2015-2016", pages=[], couleur="#d0a878", dos="#f2e6cf", encre="#54300f", nom="c", format=.76, taille=.94, epaisseur=.15),
+    dict(periode="2016-2017", pages=[], couleur="#5b73a0", dos="#e9b75f", texte="#fff", texte_dos="#14213d", toile=True, encre="#fbf0da", nom="a", format=.7, taille=1, epaisseur=.13),
+    dict(periode="2017-2018", pages=[], couleur="#f6e2a4", dos="#5b73a0", texte_dos="#fff", toile=True, encre="#2c4168", nom="b", format=.8, taille=.84, epaisseur=.17),
+    dict(periode="2022", pages=[], couleur="#b3cade", dos="#f7f0df", encre="#1d355c", nom="c", format=.74, taille=.97, epaisseur=.125),
+    dict(periode="2023-2025", pages=[], couleur="#efb957", dos="#fbf1da", toile=True, encre="#5a340a", nom="a", format=.8, taille=.87, epaisseur=.18),
+    dict(periode="2026", numero=1, pages=[f"carnet6-{n}" for n in range(1, 7)], couleur="#f4eee1", dos="#14213d", encre="#14213d", nom="b", format=.63, taille=1, epaisseur=.135),
+    dict(periode="2026", numero=2, pages=[], couleur="#e3d6b8", dos="#e2a03f", encre="#4d3714", nom="c", format=.7, taille=.92, epaisseur=.15),
+]
 # Accueil, projets d'études : (page, id de l'image, id du texte). Leur place est dans positions.json, à "hi".
 HOME = [("koi", "a2dc0a", "a6f0d4"), ("melissa", "2941f4", "185dc4"), ("whisphair", "bd8102", "ed9a67"),
         ("permissiontoact", "b32b8e", "bf2aec"), ("woodlight", "fa87a3", "ed9746"), ("abracadabra", "882b3b", "8a5c6e"),
@@ -138,7 +163,7 @@ POS["permissiontoact"]["1d8941"]["m"] = [122, 112, 220, 124]
 SLOT = {("permissiontoact", "e"): 112}
 # Hauteur de chaque page sur ordinateur : à augmenter si on ajoute quelque chose tout en bas
 END = {"koi": 4551, "tu_heal": 2480, "woodlight": 3644, "melissa": 2629, "permissiontoact": 3215, "abracadabra": 3253,
-       "whisphair": 2460, "aboutme": 1327}
+       "whisphair": 2460, "aboutme": 1620}
 
 
 class Page:
@@ -267,6 +292,9 @@ class Page:
                 out.append(f'<div class="b beside" style="--x:{q[0]};--w:{round(r[0] - q[0] - 16, 1)};--s:{slot}">'
                            f'<div class="text">{self.rich(self.t(f"{self.page}.{b[1]}"))}</div>'
                            + self.pic(b[3], "f", f"--x:{round(r[0] - q[0], 1)};--y:0;--w:{r[2]};--h:{r[3]}") + "</div>")
+            elif kind == "legende":
+                q = P[b[2]]["d"]
+                out.append(f'<figure class="b legende" style="--x:{q[0]};--w:{q[2]};--h:{q[3]};--s:{slot}">{self.pic(b[2])}<figcaption>{self.rich(self.t(f"{self.page}.{b[1]}"))}</figcaption></figure>')
             elif kind in ("pic", "video", "slides"):
                 q = P[b[1]]["d"]
                 css = f"--x:{q[0]};--w:{q[2]};--h:{q[3]}"
@@ -310,6 +338,26 @@ class Page:
                 return f'<div class="over" style="--s:{b[1]};--gh:{b[2]}">{ims}</div>'
             if kind == "mosaic":
                 return '<div class="mosaic">' + "".join(self.pic(j) for j in b[1]) + "</div>"
+            if kind == "carnets":
+                texts = {k: t(f"carnets.{k}") for k in ("carnet", "numero", "bientot", "ouvrir", "tous", "precedente", "suivante", "couverture", "fin",
+                                                         "et", "sur", "aide", "aideMobile", "aidePages", "aidePagesMobile")}
+                books = [{"period": c["periode"], "no": c.get("numero"), "sign": c["nom"], "deep": c["epaisseur"], "ratio": c["format"],
+                          "size": c["taille"], "cloth": c.get("toile", False),
+                          "look": f'--c:{c["couleur"]};--b:{c["dos"]};--t:{c.get("texte", "#14213d")};--s:{c.get("texte_dos", "#14213d")};--n:{c["encre"]}',
+                          "images": [{"src": f"{self.up}assets/img/other-{i}.webp", "alt": t(i)} for i in c["pages"]]} for c in CARNETS]
+                data = lambda v: html.escape(json.dumps(v, ensure_ascii=False))
+                return (f'<div class="carnets"><ul class="shelf" data-textes="{data(texts)}" data-carnets="{data(books)}"></ul>'
+                        f'<p class="aide-carnets"></p></div>{(ROOT / "source/signatures.svg").read_text().strip()}')
+            if kind == "objets":
+                return '<div class="objets">' + "".join(self.pic(i) for i in b[1]) + "</div>"
+            if kind == "tirages":
+                out = []
+                for key, ids in b[1]:
+                    name = html.escape(t(key))
+                    thumbs = "".join(f'<button type="button" aria-label="{name} {n}/{len(ids)}" aria-pressed="{"true" if n == 1 else "false"}">{self.pic(i, alt="")}</button>'
+                                     for n, i in enumerate(ids, 1))
+                    out.append(f'<div class="tirage">{self.pic(ids[0], alt=t(key))}<div>{thumbs}</div></div>')
+                return '<div class="tirages">' + "".join(out) + "</div>"
             if kind == "carton":
                 texts = {k: t(f"{b[1]}.{k}") for k in ("nom", "fermer", "precedent", "suivant", "sur", "aide", "aideMobile")}
                 sheets = [{"src": f"{self.up}assets/img/other-{i}.webp", "w": SIZES[f"other-{i}"][0], "h": SIZES[f"other-{i}"][1], "alt": t(i)} for i in b[2]]
@@ -325,7 +373,8 @@ class Page:
         for key, blocks in SECTIONS[self.page]:
             head, _, sub = html.escape(t(key), quote=False).partition("\n")
             sub = f"<p>{sub.replace(chr(10), ' ')}</p>" if sub else ""
-            out.append(f'<section class="sec"><header><h2 class="h2">{head}</h2>{sub}</header><div>' + "".join(map(block, blocks)) + "</div></section>")
+            large = " large" if blocks[0][0] == "carnets" else ""  # les carnets prennent toute la largeur
+            out.append(f'<section class="sec{large}"><header><h2 class="h2">{head}</h2>{sub}</header><div>' + "".join(map(block, blocks)) + "</div></section>")
         out.append(f'<a class="totop" href="#top">{self.t("ui.top")}</a>')
         return '<main class="page" style="--y0:100">\n' + "\n".join(out) + "\n</main>"
 
@@ -368,8 +417,8 @@ class Page:
         alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{path(l)}">' for l in LANGS)
         cur = lambda c: ' aria-current="page"' if c else ""
         langs = "".join(f'<a href="{self.url(self.page, l)}" hreflang="{l}" lang="{l}"{cur(l == self.lang)}>{l}</a>' for l in LANGS)
-        extra = (f'<link rel="stylesheet" href="{self.up}assets/carton.css?v={VERSION}">\n<script src="{self.up}assets/carton.js?v={VERSION}" defer></script>\n'
-                 if 'class="carton ' in body else "")
+        extra = "".join(f'<link rel="stylesheet" href="{self.up}assets/{f}.css?v={VERSION}">\n<script src="{self.up}assets/{f}.js?v={VERSION}" defer></script>\n'
+                        for f, mark in (("carton", 'class="carton '), ("carnets", 'class="carnets"')) if mark in body)
         e = html.escape
         og = "koi-e68ed7" if self.page == "koi" else "hi-a2dc0a"
         return f"""<!doctype html>
@@ -414,7 +463,7 @@ def webp_size(f):
 SIZES = {f.stem: webp_size(f) for f in (ROOT / "assets/img").glob("*.webp")}
 
 # Change avec le style ou le script, pour que les navigateurs ne gardent pas l'ancienne version
-VERSION = hashlib.md5(b"".join((ROOT / "assets" / f).read_bytes() for f in ("style.css", "site.js", "carton.css", "carton.js"))).hexdigest()[:8]
+VERSION = hashlib.md5(b"".join((ROOT / "assets" / f).read_bytes() for f in ("style.css", "site.js", "carton.css", "carton.js", "carnets.css", "carnets.js"))).hexdigest()[:8]
 
 if __name__ == "__main__":
     n = 0

@@ -17,7 +17,11 @@ Site : <https://flaviasomarriba.github.io>. Il est en anglais (`/`), français (
 | la position ou la taille d'un élément | [`source/positions.json`](source/positions.json) | l'identifiant de l'élément |
 | les couleurs du site (fond, bleu, jaune, gris) | [`assets/style.css`](assets/style.css) | `:root` |
 | les couleurs et la vitesse du carton à dessins | [`assets/carton.css`](assets/carton.css) | tout en haut du fichier |
+| les carnets : périodes, couleurs, pages | [`source/build.py`](source/build.py) | `CARNETS` |
+| la taille des carnets, l'angle du dernier, la vitesse au survol | [`assets/carnets.css`](assets/carnets.css) | tout en haut du fichier |
+| la vitesse et la souplesse des pages qui tournent | [`assets/carnets.js`](assets/carnets.js) | `DUREE`, `COURBE` |
 | le désordre des dessins posés à côté du carton | [`assets/carton.js`](assets/carton.js) | `DISPERSION`, `DEPASSE` |
+| la photo et la légende de stylisme dans « À propos » | `assets/img/aboutme-style.webp` et [`source/textes.py`](source/textes.py) | `aboutme.style` |
 | l'apparition des blocs et l'effacement de l'en-tête | [`assets/site.js`](assets/site.js) | `EFFACEMENT`, `APPARITION` |
 
 ## Faire une modification
@@ -103,9 +107,32 @@ Dans `source/build.py`, chercher `"costume": [`. Chaque costume est une partie :
 
 Pour retirer un dessin sans renuméroter : écrire la liste à la main, `["linz-1", "linz-3", "linz-4"]`.
 
+### Carnets
+
+Les carnets sont décrits dans `source/build.py`, à `CARNETS`, du plus ancien au plus récent : période, couleurs, format, épaisseur et pages.
+
+Pour ajouter des pages, par exemple au carnet de 2022 :
+
+1. Photographier chaque page seule, bien à plat. Effacer les noms et les textes personnels **avant** l'envoi, garder les dates.
+2. Envoyer `assets/img/other-carnet4-1.webp`, `other-carnet4-2.webp`, etc.
+3. Dans `CARNETS`, à la ligne `periode="2022"`, remplacer `pages=[]` par `pages=["carnet4-1", "carnet4-2"]`.
+4. Dans `source/textes.py`, décrire chaque page : `"atelier.carnet4-1": ("…", "…", "…", "…"),`
+
+Un carnet dont la liste est vide (`pages=[]`) porte « Bientôt, des dessins à découvrir ici » (texte `atelier.carnets.bientot`) et ne s'ouvre pas. Pour changer une période, modifier `periode`. Son nom écrit à la main existe en trois versions, `nom="a"`, `"b"` ou `"c"`, et `encre` en donne la couleur.
+
 ### Boucles d'oreilles
 
-Dans `source/build.py`, chercher `"earrings"` et ajouter le nom de la photo dans la liste.
+1. Envoyer `assets/img/other-bo-lune.webp`, détourée (fond transparent). Le webp garde la transparence.
+2. Dans `source/build.py`, chercher `"earrings"` et ajouter `"bo-lune"` dans la liste `"objets"`.
+
+Il n'y a pas de légende. La taille, l'espacement et l'ombre se règlent dans `assets/style.css`, à `.objets`.
+
+### Estampage
+
+Dans `source/build.py`, chercher `"prints"`.
+
+- `"tirages"` : un même tampon en plusieurs couleurs. Pour ajouter une couleur de Calçots, envoyer `other-calcots-6.webp` et remplacer `range(1, 6)` par `range(1, 7)`.
+- `("row", 300, ["mer", "meduse"])` : une rangée d'estampes, 300 est la hauteur maximale. Pour en ajouter une, écrire son nom dans une rangée, ou copier une ligne `("row", …)`.
 
 ## Changer l'ordre, ajouter ou retirer une partie
 
