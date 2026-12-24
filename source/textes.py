@@ -293,7 +293,7 @@ T = {
     "other.archive": ("Archive", "Archive", "Archivo", "Arxiu"),
     "costume.crochet1": ("Crochet 2 pieces\n2025", "Ensemble au crochet\n2025", "Conjunto de ganchillo\n2025", "Conjunt de ganxet\n2025"),
     "costume.crochet": ("Crochet", "Crochet", "Ganchillo", "Ganxet"),
-    # Carton à dessins : titre, texte sur le carton, aides ; linz-1 à linz-9 décrivent les dessins (lus par les lecteurs d'écran)
+    # Carton à dessins : titre, texte sur le carton, aides ; linz-1 à linz-10 décrivent les dessins (lus par les lecteurs d'écran)
     "atelier.linz": ("Life drawing, Linz", "Modèle vivant, Linz", "Modelo del natural, Linz", "Model del natural, Linz"),
     "atelier.linz.plat": ("Life drawing\nLinz", "Modèle vivant\nLinz", "Modelo\ndel natural\nLinz", "Model\ndel natural\nLinz"),
     "atelier.linz.ouvrir": ("Open the portfolio: Life drawing, Linz", "Ouvrir le carton à dessins : Modèle vivant, Linz", "Abrir la carpeta de dibujos: Modelo del natural, Linz", "Obre la carpeta de dibuixos: Model del natural, Linz"),
@@ -313,6 +313,7 @@ T = {
     "atelier.linz-7": ("Sleeping woman in pencil and woman sitting cross-legged in violet line", "Femme endormie au crayon et femme assise en tailleur au trait violet", "Mujer dormida a lápiz y mujer sentada con las piernas cruzadas en línea violeta", "Dona adormida a llapis i dona asseguda amb les cames creuades amb traç violeta"),
     "atelier.linz-8": ("Portrait of a man and three poses, pencil and pen", "Portrait d’homme et trois poses, au crayon et au stylo", "Retrato de hombre y tres poses, a lápiz y bolígrafo", "Retrat d’home i tres poses, a llapis i bolígraf"),
     "atelier.linz-9": ("Woman lying on a table, seen from behind, pencil", "Femme allongée de dos sur une table, au crayon", "Mujer tumbada de espaldas sobre una mesa, a lápiz", "Dona estirada d’esquena sobre una taula, a llapis"),
+    "atelier.linz-10": ("Woman lying on her side behind a table, against a wood-grain panel, fine pencil line", "Femme allongée sur le côté derrière une table, devant un panneau de bois veiné, au trait de crayon fin", "Mujer tumbada de lado detrás de una mesa, ante un panel de madera veteada, en línea fina a lápiz", "Dona estirada de costat darrere una taula, davant d’un plafó de fusta amb vetes, amb traç fi de llapis"),
     # Carnets : titre, mots écrits sur les carnets, aides ; carnet6-1 à carnet6-6 décrivent les pages
     "atelier.carnets": ("Sketchbooks", "Carnets", "Cuadernos", "Quaderns"),
     "atelier.carnets.carnet": ("Sketchbook", "Carnet", "Cuaderno", "Quadern"),

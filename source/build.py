@@ -111,8 +111,8 @@ SECTIONS = {
     # ---- Atelier
     "atelier": [
         ("carnets", [("carnets",)]),
-        # Dessins de Linz : other-linz-1 à other-linz-9. Pour un 10e dessin, écrire range(1, 11).
-        ("linz", [("carton", "linz", [f"linz-{n}" for n in range(1, 10)])]),
+        # Dessins de Linz : other-linz-1 à other-linz-10. Pour un 11e dessin, écrire range(1, 12).
+        ("linz", [("carton", "linz", [f"linz-{n}" for n in range(1, 11)])]),
         ("earrings", [("objets", ["bo-clown", "bo-tubes", "bo-palette", "bo-lettre", "bo-cadre", "bo-livre"])]),
         ("prints", [("tirages", [("calcots", [f"calcots-{n}" for n in range(2, 6)]), ("calcotets", [f"calcotets-{n}" for n in range(1, 5)])]),
                     ("row", 300, ["mer", "meduse"]), ("row", 260, ["fls", "cbs"]), ("row", 300, ["poisson", "visage"]), ("row", 420, ["sac"])]),

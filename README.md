@@ -101,9 +101,9 @@ Dans `source/build.py`, chercher `"costume": [`. Chaque costume est une partie :
 
 ### Dessins de modèle vivant (carton de Linz)
 
-1. Envoyer `assets/img/other-linz-10.webp`.
-2. Dans `source/build.py`, chercher `"linz"` et remplacer `range(1, 10)` par `range(1, 11)`. Le second nombre est toujours le numéro du dernier dessin **plus un**.
-3. Dans `source/textes.py`, copier la ligne `"atelier.linz-9"`, la renommer `"atelier.linz-10"` et décrire le dessin. Ce texte est lu aux personnes aveugles.
+1. Envoyer `assets/img/other-linz-11.webp`.
+2. Dans `source/build.py`, chercher `"linz"` et remplacer `range(1, 11)` par `range(1, 12)`. Le second nombre est toujours le numéro du dernier dessin **plus un**.
+3. Dans `source/textes.py`, copier la ligne `"atelier.linz-10"`, la renommer `"atelier.linz-11"` et décrire le dessin. Ce texte est lu aux personnes aveugles.
 
 Pour retirer un dessin sans renuméroter : écrire la liste à la main, `["linz-1", "linz-3", "linz-4"]`.
 
