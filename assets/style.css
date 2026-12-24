@@ -112,9 +112,6 @@ main{overflow-x:clip}
 .tirage button[aria-pressed=true]{border-color:var(--ink)}
 .tirage button:hover{border-color:var(--accent)}
 .tirages~.row{margin-top:calc(36*var(--u));gap:calc(28*var(--u))}
-/* image avec sa légende à droite (À propos) */
-.legende img{height:calc(var(--h)*var(--u))}
-.legende figcaption{position:absolute;left:calc(100% + 16*var(--u));bottom:calc(100% - var(--h)*var(--u));white-space:nowrap;font-size:calc(20*var(--u));line-height:calc(21*var(--u))}
 
 .js .b,.js .g,.js .sec,.js .meta{transition:opacity .7s ease-out}
 .js .wait{opacity:0}
@@ -183,8 +180,6 @@ main{overflow-x:clip}
   .tirages{display:block}
   .tirage+.tirage{margin-top:calc(26*var(--u))}
   .tirages~.row{gap:calc(14*var(--u));margin-top:calc(26*var(--u))}
-  .legende img{height:auto}
-  .legende figcaption{position:static;margin-top:calc(8*var(--u))}
   .cap b{line-height:calc(22*var(--u));margin-bottom:calc(8*var(--u))}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

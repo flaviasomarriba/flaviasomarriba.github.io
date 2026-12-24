@@ -288,7 +288,6 @@ T = {
         "Mon mémoire de master, intitulé « Interactive Art in Hospitals: An overview for artists and healthcare professionals », inclut mon projet « Ballad of a Frog ». Il porte sur la mise en place de projets interactifs à l'hôpital, pour créer un environnement holistique qui améliore le vécu émotionnel des patients et de toutes les personnes présentes.",
         "Mi trabajo final de máster, titulado «Interactive Art in Hospitals: An overview for artists and healthcare professionals», incluye mi proyecto «Ballad of a Frog» y se centra en la implantación de proyectos interactivos en hospitales para crear un entorno holístico que mejore la vivencia emocional de los pacientes y de todas las personas presentes.",
         "El meu treball final de màster, titulat «Interactive Art in Hospitals: An overview for artists and healthcare professionals», inclou el meu projecte «Ballad of a Frog» i se centra en la implantació de projectes interactius als hospitals per crear un entorn holístic que millori la vivència emocional dels pacients i de totes les persones presents."),
-    "aboutme.style": ("Personal styling", "Stylisme personnel", "Estilismo personal", "Estilisme personal"),
     # ------------------------------------------------------------ maquillage & +
     "other.archive": ("Archive", "Archive", "Archivo", "Arxiu"),
     "costume.crochet1": ("Crochet 2 pieces\n2025", "Ensemble au crochet\n2025", "Conjunto de ganchillo\n2025", "Conjunt de ganxet\n2025"),

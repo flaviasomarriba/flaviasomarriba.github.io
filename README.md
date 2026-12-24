@@ -21,7 +21,6 @@ Site : <https://flaviasomarriba.github.io>. Il est en anglais (`/`), français (
 | la taille des carnets, l'angle du dernier, la vitesse au survol | [`assets/carnets.css`](assets/carnets.css) | tout en haut du fichier |
 | la vitesse et la souplesse des pages qui tournent | [`assets/carnets.js`](assets/carnets.js) | `DUREE`, `COURBE` |
 | le désordre des dessins posés à côté du carton | [`assets/carton.js`](assets/carton.js) | `DISPERSION`, `DEPASSE` |
-| la photo et la légende de stylisme dans « À propos » | `assets/img/aboutme-style.webp` et [`source/textes.py`](source/textes.py) | `aboutme.style` |
 | l'apparition des blocs et l'effacement de l'en-tête | [`assets/site.js`](assets/site.js) | `EFFACEMENT`, `APPARITION` |
 
 ## Faire une modification

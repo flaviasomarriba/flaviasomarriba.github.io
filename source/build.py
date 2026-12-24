@@ -25,7 +25,6 @@ POS = json.loads((ROOT / "source/positions.json").read_text())
 #   ("pic", id) ("video", id, id YouTube) ("slides", id, nombre d'images)
 #   ("group", [éléments], options)         éléments placés librement ; "stack" = empilés sur mobile
 #   ("beside", clé, id texte, id image)    texte avec une image à sa droite
-#   ("legende", clé, id image)             image avec une petite légende à sa droite
 PAGES = {
     "koi": [
         ("title", "f6e730"), ("meta", "f6e732"), ("text", "intro", "f6e731", "after"),
@@ -74,7 +73,6 @@ PAGES = {
     "aboutme": [
         ("title", "a05319"), ("meta", "b91ed4"), ("text", "a", "a0531a"),
         ("beside", "b", "a0531a", "f8d5b0"), ("text", "c", "a0531a"), ("beside", "d", "6be4b6", "f088fd"),
-        ("legende", "style", "style"),
     ],
 }
 # Pages en sections : titre à gauche, images à droite. Chaque section : (clé du titre dans textes.py, blocs).
@@ -292,9 +290,6 @@ class Page:
                 out.append(f'<div class="b beside" style="--x:{q[0]};--w:{round(r[0] - q[0] - 16, 1)};--s:{slot}">'
                            f'<div class="text">{self.rich(self.t(f"{self.page}.{b[1]}"))}</div>'
                            + self.pic(b[3], "f", f"--x:{round(r[0] - q[0], 1)};--y:0;--w:{r[2]};--h:{r[3]}") + "</div>")
-            elif kind == "legende":
-                q = P[b[2]]["d"]
-                out.append(f'<figure class="b legende" style="--x:{q[0]};--w:{q[2]};--h:{q[3]};--s:{slot}">{self.pic(b[2])}<figcaption>{self.rich(self.t(f"{self.page}.{b[1]}"))}</figcaption></figure>')
             elif kind in ("pic", "video", "slides"):
                 q = P[b[1]]["d"]
                 css = f"--x:{q[0]};--w:{q[2]};--h:{q[3]}"
