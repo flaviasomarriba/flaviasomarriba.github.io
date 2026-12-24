@@ -80,7 +80,7 @@ PAGES = {
 #   ("making", images)                pareil en plus petit, sous le mot « réalisation »
 #   ("figs", [(image, texte), ...])   images légendées, côte à côte (l'une sous l'autre sur mobile)
 #   ("over", hauteur, hauteur mobile, [(image, [x, y, l, h], [x, y, l, h] mobile), ...])  images superposées
-#   ("mosaic", images, (image, x %, y %, largeur %) posée par-dessus)
+#   ("mosaic", images)                en colonnes, sans recadrage
 #   ("note", texte)
 # Une section sans contenu n'est simplement pas écrite ici.
 SECTIONS = {
@@ -100,7 +100,7 @@ SECTIONS = {
         ("crochet", [("figs", [("cff2bd", "crochet1")])]),
     ],
     "atelier": [
-        ("carnets", [("mosaic", ["fd4386", "142513", "b39feb", "984c4b", "bc650a", "d12e70", "ad21f6"], ("0697be", 24, 36, 17))]),
+        ("earrings", [("row", 330, ["0697be"])]),
     ],
     "other": [
         ("archive", [
@@ -109,6 +109,7 @@ SECTIONS = {
             ("figs", [("20ec58", "p7"), ("cc6e7b", "p8"), ("39d561", "p9")]),
             ("figs", [("ce4bb9", "p10"), ("931696", "p11"), ("533c2f", "p12")]),
             ("note", "more")]),
+        ("drawings", [("mosaic", ["fd4386", "142513", "b39feb", "984c4b", "bc650a", "d12e70", "ad21f6"])]),
     ],
 }
 # Accueil : (page, id de l'image, id du texte)
@@ -117,7 +118,7 @@ HOME = [("koi", "a2dc0a", "a6f0d4"), ("melissa", "2941f4", "185dc4"), ("whisphai
         ("tu_heal", "78272d", "35de85")]
 # Ruban jaune de l'accueil, projets hors études : (page, image, cadrage, largeur/hauteur de la photo)
 # Pour en ajouter un : une ligne ici et son titre "perso.<page>" dans textes.py.
-PERSO = [("other", "hi-be9b43", "50% 50%", 1.468), ("costume", "other-705b1b", "50% 28%", 1), ("atelier", "other-b39feb", "100% 0%", 1)]
+PERSO = [("other", "hi-be9b43", "50% 50%", 1.468), ("costume", "other-705b1b", "50% 28%", 1), ("atelier", "other-0697be", "50% 50%;object-fit:contain", 1)]
 # Hauteurs de départ corrigées à la main (le reste vient de positions.json)
 Y = {("aboutme", "b"): 296, ("aboutme", "c"): 535, ("aboutme", "title"): 91, ("tu_heal", "d"): 2154}
 # Largeurs maximales de quelques légendes (ordinateur, mobile)
@@ -297,9 +298,7 @@ class Page:
                 ims = "".join(self.pic(i, "f", "--x:{};--y:{};--w:{};--h:{};--mx:{};--my:{};--mw:{};--mh:{}".format(*d, *m)) for i, d, m in b[3])
                 return f'<div class="over" style="--s:{b[1]};--gh:{b[2]}">{ims}</div>'
             if kind == "mosaic":
-                i, x, y, w = b[2]
-                return ('<div class="mosaic">' + "".join(self.pic(j) for j in b[1])
-                        + self.pic(i, "sticker", f"left:{x}%;top:{y}%;width:{w}%") + "</div>")
+                return '<div class="mosaic">' + "".join(self.pic(j) for j in b[1]) + "</div>"
             return f'<div class="note">{self.rich(t(b[1]))}</div>'
 
         out = [f'<h1 class="b title" style="--x:352;--w:648;--s:0">{html.escape(self.t("perso." + self.page))}</h1>',

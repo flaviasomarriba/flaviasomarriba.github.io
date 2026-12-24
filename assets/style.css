@@ -95,9 +95,8 @@ main{overflow-x:clip}
 .figs img{height:auto}
 .figs figcaption,.note{margin-top:calc(8*var(--u));font-size:calc(20*var(--u));line-height:calc(21*var(--u))}
 .over{position:relative;height:calc(var(--s)*var(--u))}
-.mosaic{position:relative;columns:3;column-gap:calc(9*var(--u))}
+.mosaic{columns:3;column-gap:calc(9*var(--u))}
 .mosaic img{height:auto;margin-bottom:calc(9*var(--u));break-inside:avoid}
-.mosaic .sticker{position:absolute;margin:0}
 
 .js .b,.js .g,.js .sec,.js .meta{transition:opacity .7s ease-out}
 .js .wait{opacity:0}
