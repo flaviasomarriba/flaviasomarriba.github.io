@@ -81,6 +81,7 @@ PAGES = {
 #   ("figs", [(image, texte), ...])   images légendées, côte à côte (l'une sous l'autre sur mobile)
 #   ("over", hauteur, hauteur mobile, [(image, [x, y, l, h], [x, y, l, h] mobile), ...])  images superposées
 #   ("mosaic", images)                en colonnes, sans recadrage
+#   ("carton", textes, images)       carton à dessins qu'on ouvre et qu'on feuillette (assets/carton.css et carton.js)
 #   ("note", texte)
 # Une section sans contenu n'est simplement pas écrite ici.
 SECTIONS = {
@@ -100,6 +101,7 @@ SECTIONS = {
         ("crochet", [("figs", [("cff2bd", "crochet1")])]),
     ],
     "atelier": [
+        ("linz", [("carton", "linz", [f"linz-{n}" for n in range(1, 10)])]),
         ("earrings", [("row", 330, ["0697be"])]),
     ],
     "other": [
@@ -299,6 +301,14 @@ class Page:
                 return f'<div class="over" style="--s:{b[1]};--gh:{b[2]}">{ims}</div>'
             if kind == "mosaic":
                 return '<div class="mosaic">' + "".join(self.pic(j) for j in b[1]) + "</div>"
+            if kind == "carton":
+                texts = {k: t(f"{b[1]}.{k}") for k in ("nom", "fermer", "precedent", "suivant", "sur", "aide", "aideMobile")}
+                sheets = [{"src": f"{self.up}assets/img/other-{i}.webp", "w": SIZES[f"other-{i}"][0], "h": SIZES[f"other-{i}"][1], "alt": t(i)} for i in b[2]]
+                data = lambda v: html.escape(json.dumps(v, ensure_ascii=False))
+                bands = "".join(f'<svg class="elastique {c}" viewBox="0 0 100 100"><path vector-effect="non-scaling-stroke" d="{d}"/></svg>'
+                                for c, d in (("haut", "M0 1 99 100"), ("bas", "M0 99 99 0")))
+                return (f'<button class="carton chemise" type="button" aria-label="{html.escape(t(b[1] + ".ouvrir"))}" data-textes="{data(texts)}" data-dessins="{data(sheets)}">'
+                        f'<span class="feuille"></span><span class="plat"><span>{t(b[1] + ".plat").replace(chr(10), "<br>")}</span></span>{bands}</button>')
             return f'<div class="note">{self.rich(t(b[1]))}</div>'
 
         out = [f'<h1 class="b title" style="--x:352;--w:648;--s:0">{html.escape(self.t("perso." + self.page))}</h1>',
@@ -349,6 +359,8 @@ class Page:
         alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{path(l)}">' for l in LANGS)
         cur = lambda c: ' aria-current="page"' if c else ""
         langs = "".join(f'<a href="{self.url(self.page, l)}" hreflang="{l}" lang="{l}"{cur(l == self.lang)}>{l}</a>' for l in LANGS)
+        extra = (f'<link rel="stylesheet" href="{self.up}assets/carton.css?v={VERSION}">\n<script src="{self.up}assets/carton.js?v={VERSION}" defer></script>\n'
+                 if 'class="carton ' in body else "")
         e = html.escape
         og = "koi-e68ed7" if self.page == "koi" else "hi-a2dc0a"
         return f"""<!doctype html>
@@ -367,7 +379,7 @@ class Page:
 <link rel="preload" href="{self.up}assets/fonts/baskervville.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{self.up}assets/style.css?v={VERSION}">
 <script src="{self.up}assets/site.js?v={VERSION}" defer></script>
-</head>
+{extra}</head>
 <body id="top" class="p-{self.page}">
 <header class="head">
 <nav class="langs" aria-label="{self.t('ui.lang')}">{langs}</nav>
@@ -393,7 +405,7 @@ def webp_size(f):
 SIZES = {f.stem: webp_size(f) for f in (ROOT / "assets/img").glob("*.webp")}
 
 # Change avec le style ou le script, pour que les navigateurs ne gardent pas l'ancienne version
-VERSION = hashlib.md5((ROOT / "assets/style.css").read_bytes() + (ROOT / "assets/site.js").read_bytes()).hexdigest()[:8]
+VERSION = hashlib.md5(b"".join((ROOT / "assets" / f).read_bytes() for f in ("style.css", "site.js", "carton.css", "carton.js"))).hexdigest()[:8]
 
 if __name__ == "__main__":
     n = 0

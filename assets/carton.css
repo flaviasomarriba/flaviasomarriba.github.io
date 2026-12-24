@@ -1,0 +1,52 @@
+/* Carton à dessins de la page Atelier. Réglages à changer : les cinq lignes ci-dessous. */
+.carton,.folio{
+  --carton:#d0a878;      /* couleur du carton */
+  --interieur:#e4cba4;   /* couleur de l'intérieur */
+  --dos:var(--ink);      /* bande de gauche et élastiques */
+  --elastique:2.6;       /* épaisseur des élastiques */
+  --ouverture:.85s;      /* durée d'ouverture du rabat */
+}
+.chemise{--fr:1.36;position:relative;width:var(--fw);height:calc(var(--fw)/var(--fr))}
+.carton{--fw:calc(500*var(--u));display:block;margin:calc(6*var(--u)) 0 calc(20*var(--u));padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.3,1)}
+.carton .feuille{position:absolute;inset:2.5% -1.4% 3% 2%;background:#faf7f0;box-shadow:0 0 0 1px #d9d2c4,0 14px 30px rgba(20,33,61,.2);transition:transform .35s cubic-bezier(.2,.8,.3,1)}
+.carton:hover,.carton:focus-visible{transform:translateY(-6px)}
+.carton:hover .feuille,.carton:focus-visible .feuille{transform:translateX(3.5%)}
+.carton:focus-visible{outline-offset:9px}
+.carton.parti{visibility:hidden}
+.plat{position:absolute;inset:0;overflow:hidden;border-radius:4px;background:var(--carton)}
+.plat::before{content:"";position:absolute;inset:0 auto 0 0;width:6.5%;background:var(--dos)}
+.plat span{position:absolute;left:12%;top:11%;font-size:calc(.07*var(--fw));line-height:1.18;letter-spacing:0}
+.elastique{position:absolute;right:-3px;width:calc(.2*var(--fw));height:calc(.2*var(--fw));overflow:visible;fill:none;stroke:var(--dos);stroke-width:var(--elastique);pointer-events:none;transition:transform .32s ease-in,opacity .32s ease-in}
+.elastique.haut{top:-3px}.elastique.bas{bottom:-3px}
+
+.folio{position:fixed;inset:0;z-index:600;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;background:var(--bg);font:500 18px/1.35 Bask,Baskerville,Georgia,serif;letter-spacing:0}
+.folio[hidden]{display:none}
+.folio.clair{background:none}
+body.lecture{overflow:hidden}
+.folio .chemise{z-index:1;outline-offset:14px}
+.fond{position:absolute;inset:0;z-index:1;border-radius:4px;background:var(--interieur);box-shadow:0 0 0 5px var(--carton),0 18px 40px rgba(20,33,61,.2)}
+.rabat{position:absolute;inset:-5px;z-index:200;transform-origin:0 50%;transform-style:preserve-3d;transform:perspective(2600px) rotateY(0deg);transition:transform var(--ouverture) cubic-bezier(.45,.05,.25,1) .16s}
+.rabat>*{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.rabat .dedans{position:absolute;inset:0;transform:rotateY(180deg);border:5px solid var(--carton);border-radius:4px;background:var(--interieur)}
+.ouvert .rabat{transform:perspective(2600px) rotateY(-180deg)}
+.pose .rabat{z-index:0}
+.folio .elastique{z-index:210;right:-8px;transition-delay:.8s}.folio .elastique.haut{top:-8px}.folio .elastique.bas{bottom:-8px}
+.ouvert .elastique{opacity:0;transform:translate(26%,-26%);transition-delay:0s}.ouvert .elastique.bas{transform:translate(26%,26%)}
+.dessin{position:absolute;left:50%;top:50%;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 0 0 1px rgba(20,33,61,.07),0 3px 12px rgba(20,33,61,.16);transition:transform .62s cubic-bezier(.22,.75,.25,1),box-shadow .3s;will-change:transform}
+.dessin img{pointer-events:none}
+.dessin.pris{cursor:grabbing;transition:box-shadow .3s;box-shadow:0 0 0 1px rgba(20,33,61,.07),0 22px 44px rgba(20,33,61,.28)}
+.barre{display:flex;align-items:center;gap:16px;margin-top:26px}
+.barre button{width:48px;height:48px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--ink);color:#fff;cursor:pointer}
+.barre button:hover:not(:disabled){background:var(--accent)}
+.barre button:disabled{opacity:.22;cursor:default}
+.barre svg{width:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.barre output{min-width:6.5em;text-align:center}
+.aide{margin-top:4px;padding:0 20px;text-align:center;font-style:italic;text-wrap:balance}
+.fermer{position:absolute;top:14px;opacity:0;pointer-events:none;padding:8px;border:0;background:none;color:inherit;font:inherit;text-decoration:underline}
+.fermer:focus-visible{opacity:1}
+@media(max-width:700px){
+  .chemise{--fr:.78}
+  .carton{--fw:calc(236*var(--u));margin-inline:auto}
+  .plat span{font-size:calc(.1*var(--fw))}
+  .elastique{width:calc(.26*var(--fw));height:calc(.26*var(--fw))}
+}
