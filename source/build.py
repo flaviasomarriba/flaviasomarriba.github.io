@@ -7,6 +7,7 @@ Textes      : source/textes.py
 Positions   : source/positions.json (d = ordinateur, sur une page large de 1024 ; m = mobile, sur 320)
 Mise en page: la variable PAGES ci-dessous
 """
+import hashlib
 import html
 import json
 import re
@@ -102,10 +103,14 @@ PAGES = {
 # Accueil : (page, id de l'image, id du texte)
 HOME = [("koi", "a2dc0a", "a6f0d4"), ("melissa", "2941f4", "185dc4"), ("whisphair", "bd8102", "ed9a67"),
         ("permissiontoact", "b32b8e", "bf2aec"), ("woodlight", "fa87a3", "ed9746"), ("abracadabra", "882b3b", "8a5c6e"),
-        ("tu_heal", "78272d", "35de85"), ("other", "be9b43", "b92a63")]
+        ("tu_heal", "78272d", "35de85")]
+# Ruban jaune de l'accueil, projets hors études : (clé du titre, page, ancre, image, cadrage)
+# Pour en ajouter un : une ligne ici et son titre "perso.<clé>" dans textes.py.
+# "textile" mène aux costumes de la page maquillage tant que sa propre page n'existe pas.
+PERSO = [("makeup", "other", "", "hi-be9b43", "22% 50%"),
+         ("textile", "other", "#costumes", "other-705b1b", "50% 30%")]
 # Hauteurs de départ corrigées à la main (le reste vient de positions.json)
 Y = {("aboutme", "b"): 296, ("aboutme", "c"): 535, ("aboutme", "title"): 91, ("tu_heal", "d"): 2154}
-POS["hi"]["b92a63"] = {"d": [840, 0, 150, 90], "m": [20, 1602, 290, 70], "z": 1}
 # Largeurs maximales de quelques légendes (ordinateur, mobile)
 WMAX = {"0a9a47": (196, 280), "75d597": (212, 280), "21a637": (228, 280), "91fc34": (195, 152), "571204": (238, 280)}
 POS["permissiontoact"]["1d8941"]["m"] = [122, 112, 220, 124]
@@ -201,7 +206,8 @@ class Page:
             return self.video(item[2], cls, css)
         s = self.t(f"{self.page}.{a}")
         if kind in ("h1", "h2"):
-            return f'<{kind} class="{cls} h2" style="{css}">{html.escape(s, quote=False).replace(chr(10), "<br>")}</{kind}>'
+            anchor = ' id="costumes"' if (self.page, a) == ("other", "h2") else ""
+            return f'<{kind}{anchor} class="{cls} h2" style="{css}">{html.escape(s, quote=False).replace(chr(10), "<br>")}</{kind}>'
         return f'<div class="{cls} text" style="{css}">{self.rich(s)}</div>'
 
     def block_y(self, b):
@@ -275,7 +281,14 @@ class Page:
             out.append(f'<a class="card c-{page}" href="{self.url(page)}">{img}'
                        f'<span class="f cap" style="--x:{r[0]};--y:{r[1]};--w:{r[2]};--h:{r[3]};--mx:{n[0]};--my:{n[1]};--mw:{min(n[2], 316 - n[0])};--mh:{n[3]};z-index:{z}">'
                        f'<b>{title}</b>{sub}</span></a>')
-        return '<main class="home"><div class="g">\n' + "\n".join(out) + "\n</div></main>"
+        polaroids = []
+        for key, page, anchor, img, crop in PERSO:
+            w, h = SIZES[img]
+            polaroids.append(f'<a class="polaroid" href="{self.url(page)}{anchor}"><img src="{self.up}assets/img/{img}.webp" width="{w}" height="{h}" '
+                             f'style="object-position:{crop}" alt="" decoding="async"><b>{self.t("perso." + key)}</b></a>')
+        band = (f'<section class="perso"><div><h2>{self.t("perso.title")}</h2><p class="sc">{self.t("perso.sub")}</p></div>'
+                f'<div class="polaroids">\n' + "\n".join(polaroids) + "\n</div></section>")
+        return '<main class="home"><div class="g">\n' + "\n".join(out) + f"\n</div>\n{band}\n</main>"
 
     def render(self):
         home = self.page == "hi"
@@ -309,8 +322,8 @@ class Page:
 <meta property="og:image" content="{SITE}assets/img/{og}.webp">
 <link rel="icon" href="{self.up}assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="{self.up}assets/fonts/baskervville.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{self.up}assets/style.css">
-<script src="{self.up}assets/site.js" defer></script>
+<link rel="stylesheet" href="{self.up}assets/style.css?v={VERSION}">
+<script src="{self.up}assets/site.js?v={VERSION}" defer></script>
 </head>
 <body id="top" class="p-{self.page}">
 <header class="head">
@@ -335,6 +348,9 @@ def webp_size(f):
 
 
 SIZES = {f.stem: webp_size(f) for f in (ROOT / "assets/img").glob("*.webp")}
+
+# Change avec le style ou le script, pour que les navigateurs ne gardent pas l'ancienne version
+VERSION = hashlib.md5((ROOT / "assets/style.css").read_bytes() + (ROOT / "assets/site.js").read_bytes()).hexdigest()[:8]
 
 if __name__ == "__main__":
     n = 0

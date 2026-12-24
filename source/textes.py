@@ -53,6 +53,10 @@ T = {
     "hi.tu_heal.t": same("Tu_Heal"),
     "hi.tu_heal": ("2nd bachelor year\n(2021)\n\nIndividual work", "2e année de licence\n(2021)\n\nTravail individuel",
                    "2.º de grado\n(2021)\n\nTrabajo individual", "2n de grau\n(2021)\n\nTreball individual"),
+    "perso.title": ("Outside my studies", "En dehors des études", "Fuera de los estudios", "Fora dels estudis"),
+    "perso.sub": ("personal practice", "pratique personnelle", "práctica personal", "pràctica personal"),
+    "perso.makeup": ("Face Painting", "Maquillage artistique", "Maquillaje artístico", "Maquillatge artístic"),
+    "perso.textile": ("Costume and Textile Creation", "Costume et création textile", "Vestuario y creación textil", "Vestuari i creació tèxtil"),
     "hi.other.t": ("Face Painting, Costumes and Art Practice", "Maquillage artistique, costumes et pratique artistique",
                    "Maquillaje artístico, vestuario y práctica artística", "Maquillatge artístic, vestuari i pràctica artística"),
     # ------------------------------------------------------------ koi
