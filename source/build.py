@@ -84,7 +84,10 @@ PAGES = {
 #   ("carton", textes, images)       carton à dessins qu'on ouvre et qu'on feuillette (assets/carton.css et carton.js)
 #   ("note", texte)
 # Une section sans contenu n'est simplement pas écrite ici.
+# Une image s'écrit sans "other-" ni ".webp" : "705b1b" est assets/img/other-705b1b.webp.
+# L'ordre des lignes est l'ordre sur la page. Le titre de "carnaval" est "costume.carnaval" dans textes.py.
 SECTIONS = {
+    # ---- Costume et création textile : une partie par costume, le crochet à la fin
     "costume": [
         ("carnaval", [
             ("over", 288, 415, [("705b1b", [0, 0, 192, 288], [0, 0, 136, 204]), ("d951d7", [201, 0, 192, 288], [144, 0, 136, 204]),
@@ -100,10 +103,13 @@ SECTIONS = {
         ("h22", [("row", 427, ["256456", "08916b"]), ("making", ["564767", "fd2f7a"])]),
         ("crochet", [("figs", [("cff2bd", "crochet1")])]),
     ],
+    # ---- Atelier
     "atelier": [
+        # Dessins de Linz : other-linz-1 à other-linz-9. Pour un 10e dessin, écrire range(1, 11).
         ("linz", [("carton", "linz", [f"linz-{n}" for n in range(1, 10)])]),
         ("earrings", [("row", 330, ["0697be"])]),
     ],
+    # ---- Maquillage artistique. Archive : (image, légende) ; "p1" est "other.p1" dans textes.py
     "other": [
         ("archive", [
             ("figs", [("cca8ec", "p1"), ("f3768c", "p2"), ("2024c1", "p13")]),
@@ -111,14 +117,16 @@ SECTIONS = {
             ("figs", [("c0d012", "p6"), ("20ec58", "p7"), ("cc6e7b", "p8")]),
             ("figs", [("39d561", "p9"), ("ce4bb9", "p10"), ("931696", "p11"), ("533c2f", "p12")]),
             ("note", "more")]),
+        # Maquillages avec dessins, sans légende
         ("drawings", [("mosaic", ["fd4386", "142513", "b39feb", "984c4b", "bc650a", "d12e70", "ad21f6"])]),
     ],
 }
-# Accueil : (page, id de l'image, id du texte)
+# Accueil, projets d'études : (page, id de l'image, id du texte). Leur place est dans positions.json, à "hi".
 HOME = [("koi", "a2dc0a", "a6f0d4"), ("melissa", "2941f4", "185dc4"), ("whisphair", "bd8102", "ed9a67"),
         ("permissiontoact", "b32b8e", "bf2aec"), ("woodlight", "fa87a3", "ed9746"), ("abracadabra", "882b3b", "8a5c6e"),
         ("tu_heal", "78272d", "35de85")]
 # Ruban jaune de l'accueil, projets hors études : (page, image, cadrage, largeur/hauteur de la photo)
+# Cadrage "50% 28%" : gauche-droite puis haut-bas (0% = haut, 100% = bas). Forme : 1 = carrée, plus de 1 = plus large.
 # Pour en ajouter un : une ligne ici et son titre "perso.<page>" dans textes.py.
 PERSO = [("other", "hi-be9b43", "50% 50%", 1.468), ("costume", "other-705b1b", "50% 28%", 1), ("atelier", "other-0697be", "50% 50%;object-fit:contain", 1)]
 # Hauteurs de départ corrigées à la main (le reste vient de positions.json)
@@ -128,6 +136,7 @@ WMAX = {}
 POS["permissiontoact"]["1d8941"]["m"] = [122, 112, 220, 124]
 # Hauteur réservée à un texte, quand il est plus court que dans la version d'origine
 SLOT = {("permissiontoact", "e"): 112}
+# Hauteur de chaque page sur ordinateur : à augmenter si on ajoute quelque chose tout en bas
 END = {"koi": 4551, "tu_heal": 2480, "woodlight": 3644, "melissa": 2629, "permissiontoact": 3215, "abracadabra": 3253,
        "whisphair": 2460, "aboutme": 1327}
 

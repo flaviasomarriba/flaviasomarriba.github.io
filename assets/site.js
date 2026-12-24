@@ -1,10 +1,13 @@
 // En-tête qui s'efface au défilement, apparition douce des blocs, flèches des diaporamas.
 (() => {
+  const EFFACEMENT = 0.35; // l'en-tête disparaît après ce défilement (0.35 = un tiers de l'écran), sur ordinateur
+  const APPARITION = 8;    // un bloc apparaît quand il a dépassé de 8 % le bas de l'écran
+
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const head = document.querySelector('.head');
   const phone = matchMedia('(max-width: 700px)');
   const fade = () => {
-    const o = phone.matches ? 1 : Math.max(0, 1 - scrollY / (innerHeight * 0.35));
+    const o = phone.matches ? 1 : Math.max(0, 1 - scrollY / (innerHeight * EFFACEMENT));
     head.style.opacity = o;
     head.classList.toggle('off', o === 0);
   };
@@ -16,7 +19,7 @@
     document.documentElement.classList.add('js');
     const io = new IntersectionObserver((es) => es.forEach((e) => {
       if (e.isIntersecting) { e.target.classList.remove('wait'); io.unobserve(e.target); }
-    }), { rootMargin: '0px 0px -8% 0px' });
+    }), { rootMargin: `0px 0px -${APPARITION}% 0px` });
     document.querySelectorAll('.page > *').forEach((el) => {
       if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('wait'); io.observe(el); }
     });

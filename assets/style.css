@@ -4,6 +4,7 @@
 @font-face{font-family:Bask;src:url(fonts/baskervville-italic.woff2) format("woff2");font-weight:400 700;font-style:italic;font-display:swap;size-adjust:88%}
 @font-face{font-family:BaskSC;src:url(fonts/baskervville-sc.woff2) format("woff2");font-weight:400 700;font-display:swap;size-adjust:80%}
 @font-face{font-family:Logo;src:url(fonts/outfit-900.woff2) format("woff2");font-weight:900;font-display:swap}
+/* Couleurs : --ink = textes, --accent = jaune (ruban, survol), --grey = petites capitales, --bg = fond des pages */
 :root{--u:calc(100vw/1024);--ink:#14213d;--accent:#fca311;--grey:#545454;--bg:#e5e5e5}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg);-webkit-text-size-adjust:100%;scroll-behavior:smooth}

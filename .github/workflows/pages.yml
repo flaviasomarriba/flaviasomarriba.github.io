@@ -1,0 +1,29 @@
+# Relance source/build.py quand la source ou une image change, puis met le site à jour.
+name: Fabriquer les pages
+on:
+  push:
+    branches: [main]
+    paths: ["source/**", "assets/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: pages
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 source/build.py
+      - name: Enregistrer les pages si elles ont changé
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          rm -rf source/__pycache__
+          git add -A
+          if git diff --cached --quiet; then echo "Rien à changer"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Pages fabriquées automatiquement"
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"
