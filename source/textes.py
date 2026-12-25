@@ -29,7 +29,7 @@ T = {
     ),
     # ------------------------------------------------------------ accueil
     "hi.welcome": ("Welcome to my website portfolio", "Bienvenue sur mon portfolio en ligne",
-                   "Te doy la bienvenida a mi portfolio", "Benvingut al meu portfoli"),
+                   "Bienvenido a mi portfolio", "Benvingut al meu portfoli"),
     # Pour chaque projet : .t = titre, .nom = titre court sous l'image (sinon .t), .type = petite explication, puis année et type de travail
     "hi.koi.nom": same("Ballad of a Frog"),
     "hi.koi.t": ("Interactive Sky: Ballad of a Frog",) * 4,
