@@ -130,7 +130,7 @@ SECTIONS = {
 # Carnets de l'étagère, du plus ancien au plus récent (dans Atelier, bloc "carnets").
 #   periode   écrite sur la couverture et sur le dos ; numero seulement si deux carnets ont la même période
 #   pages     images de assets/img, sans "other-" ni ".webp". Liste vide = carnet marqué « à venir », qui ne s'ouvre pas.
-#             Chaque page a sa description dans textes.py : "atelier.carnet6-1"
+#             Chaque page a sa description dans textes.py : "atelier.carnet6-2"
 #   couleur, dos (dos toilé ou élastique), texte (sur la couverture), texte_dos (sur le dos toilé), encre (son nom)
 #   toile     True = dos toilé, False = élastique
 #   nom       version de son nom écrit à la main : "a", "b" ou "c" (source/signatures.svg)
@@ -141,15 +141,15 @@ CARNETS = [
     dict(periode="2017-2018", pages=[], couleur="#f6e2a4", dos="#5b73a0", texte_dos="#fff", toile=True, encre="#2c4168", nom="b", format=.8, taille=.84, epaisseur=.17),
     dict(periode="2022", pages=[], couleur="#b3cade", dos="#f7f0df", encre="#1d355c", nom="c", format=.74, taille=.97, epaisseur=.125),
     dict(periode="2023-2025", pages=[], couleur="#efb957", dos="#fbf1da", toile=True, encre="#5a340a", nom="a", format=.8, taille=.87, epaisseur=.18),
-    dict(periode="2026", numero=1, pages=[f"carnet6-{n}" for n in range(1, 7)], couleur="#f4eee1", dos="#14213d", encre="#14213d", nom="b", format=.63, taille=1, epaisseur=.135),
-    dict(periode="2026", numero=2, pages=[], couleur="#e3d6b8", dos="#e2a03f", encre="#4d3714", nom="c", format=.7, taille=.92, epaisseur=.15),
+    dict(periode="2026", numero=1, pages=[f"carnet6-{n}" for n in range(2, 7)], couleur="#f4eee1", dos="#14213d", encre="#14213d", nom="b", format=.63, taille=1, epaisseur=.135),
+    dict(periode="2026", numero=2, pages=[f"carnet7-{n}" for n in range(1, 24)], couleur="#e3d6b8", dos="#e2a03f", encre="#4d3714", nom="c", format=.63, taille=.92, epaisseur=.15),
 ]
 # Accueil, projets d'études : (page, id de l'image, id du texte). Leur place est dans positions.json, à "hi".
 HOME = [("koi", "a2dc0a", "a6f0d4"), ("melissa", "2941f4", "185dc4"), ("whisphair", "bd8102", "ed9a67"),
         ("permissiontoact", "b32b8e", "bf2aec"), ("woodlight", "fa87a3", "ed9746"), ("abracadabra", "882b3b", "8a5c6e"),
         ("tu_heal", "78272d", "35de85")]
-# Ruban jaune de l'accueil, projets hors études : (page, image, cadrage, largeur/hauteur de la photo)
-# Cadrage "50% 28%" : gauche-droite puis haut-bas (0% = haut, 100% = bas). Forme : 1 = carrée, plus de 1 = plus large.
+# Ruban jaune de l'accueil, projets hors études : (page, image, cadrage)
+# Cadrage "50% 28%" : gauche-droite puis haut-bas (0% = haut, 100% = bas).
 # Pour en ajouter un : une ligne ici et son titre "perso.<page>" dans textes.py.
 PERSO = [("other", "hi-be9b43", "50% 50%"), ("costume", "other-705b1b", "50% 28%"), ("atelier", "other-visage", "50% 40%")]
 # Hauteurs de départ corrigées à la main (le reste vient de positions.json)

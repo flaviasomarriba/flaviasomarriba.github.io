@@ -117,6 +117,8 @@ Pour ajouter des pages, par exemple au carnet de 2022 :
 3. Dans `CARNETS`, à la ligne `periode="2022"`, remplacer `pages=[]` par `pages=["carnet4-1", "carnet4-2"]`.
 4. Dans `source/textes.py`, décrire chaque page : `"atelier.carnet4-1": ("…", "…", "…", "…"),`
 
+Une double page (un dessin sur deux pages) doit commencer par un numéro pair : la première image est seule à droite, puis viennent 2 et 3, 4 et 5, etc.
+
 Un carnet dont la liste est vide (`pages=[]`) porte « Bientôt, des dessins à découvrir ici » (texte `atelier.carnets.bientot`) et ne s'ouvre pas. Pour changer une période, modifier `periode`. Son nom écrit à la main existe en trois versions, `nom="a"`, `"b"` ou `"c"`, et `encre` en donne la couleur.
 
 ### Boucles d'oreilles
@@ -162,7 +164,7 @@ Dans l'ordre : la page, la photo (ici avec `other-`), et le cadrage (gauche-droi
        ("bols", [("row", 427, ["bol1", "bol2"])]),
    ],
    ```
-2. Dans `PERSO`, ajouter sa vignette : `("ceramique", "other-bol1", "50% 50%", 1)`.
+2. Dans `PERSO`, ajouter sa vignette : `("ceramique", "other-bol1", "50% 50%")`.
 3. Dans `source/textes.py`, écrire le nom de la page et le titre de la partie :
    ```python
    "perso.ceramique": ("Ceramics", "Céramique", "Cerámica", "Ceràmica"),

@@ -78,7 +78,7 @@ body.lecture-carnet{overflow:hidden}
 .lecteur .l>.sheet{border-radius:6px 0 0 6px}
 .lecteur .sheet::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(20,33,61,.24),rgba(20,33,61,.07) 5%,transparent 14%)}
 .lecteur .l>.sheet::after{transform:scaleX(-1)}
-.lecteur .sheet.lining{background:var(--c)}
+.lecteur .sheet.lining{background:#f2efe8} /* intérieur de la couverture : couleur du papier */
 .lecteur .scan{width:100%;height:100%}
 
 .lecteur .bar{display:flex;align-items:center;gap:16px;margin-top:26px}
