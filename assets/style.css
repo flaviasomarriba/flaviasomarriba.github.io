@@ -170,7 +170,7 @@ main{overflow-x:clip}
   .totop{position:static;order:9;align-self:flex-start;margin-left:calc(20*var(--u))}
   .home{display:flow-root}
   .home .g{height:calc(1526*var(--u));margin:calc(42*var(--u)) 0 0}
-  .phrase{position:absolute;left:calc(20*var(--u));top:calc(72*var(--u));width:calc(285*var(--u));font-style:italic;font-weight:400;font-size:calc(17.5*var(--u));line-height:calc(20*var(--u));text-wrap:pretty}
+  .phrase{position:absolute;left:calc(20*var(--u));top:calc(72*var(--u));width:calc(285*var(--u));font-style:italic;font-weight:400;font-size:calc(17.5*var(--u));line-height:calc(20*var(--u));text-wrap:balance}
   .perso{display:block;padding:calc(16*var(--u)) calc(20*var(--u)) calc(18*var(--u))}
   .perso>div:first-child{width:auto}
   .welcome{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}

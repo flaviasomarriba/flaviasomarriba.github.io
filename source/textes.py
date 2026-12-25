@@ -31,10 +31,10 @@ T = {
     "hi.welcome": ("Welcome to my website portfolio", "Bienvenue sur mon portfolio en ligne",
                    "Bienvenido a mi portfolio", "Benvingut al meu portfoli"),
     # La phrase sous le titre de l'accueil
-    "hi.phrase": ("Interactive designer creating playful, caring experiences.",
-                  "Designer d’interaction, je crée des expériences ludiques et bienveillantes.",
-                  "Diseño interactivo: creo experiencias lúdicas y llenas de cuidado.",
-                  "Disseny interactiu: creo experiències lúdiques i plenes de cura."),
+    "hi.phrase": ("I design interactive pieces you can touch, hear and play with.",
+                  "Je crée des pièces interactives à toucher, à écouter et à vivre.",
+                  "Creo piezas interactivas para tocar, escuchar y jugar.",
+                  "Creo peces interactives per tocar, escoltar i jugar."),
     # Pour chaque projet : .t = titre, .nom = titre court sous l'image (sinon .t), .type = petite explication, puis année et type de travail
     "hi.koi.nom": same("Ballad of a Frog"),
     "hi.koi.t": ("Interactive Sky: Ballad of a Frog",) * 4,

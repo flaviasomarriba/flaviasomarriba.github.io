@@ -162,7 +162,7 @@ Le texte du lien (« CV (PDF) ») est à la fin de chaque ligne de `aboutme.meta
 
 ## Accueil
 
-La phrase sous le titre de l'accueil est `hi.phrase`, dans `source/textes.py`. La ligne en gras sous Ballad of a Frog est `hi.koi.expo`.
+Pour changer la phrase sous le titre de l'accueil : dans `source/textes.py`, chercher `hi.phrase` et modifier les quatre lignes (anglais, français, espagnol, catalan). Deux lignes au plus, environ 75 caractères. La ligne en gras sous Ballad of a Frog est `hi.koi.expo`.
 
 Sous chaque projet de l'accueil : le nom et une petite explication. Pour la changer, modifier la ligne `hi.<page>.type` dans `source/textes.py` (par exemple `hi.whisphair.type`), dans les 4 langues.
 
