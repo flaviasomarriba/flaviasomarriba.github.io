@@ -151,7 +151,7 @@ HOME = [("koi", "a2dc0a", "a6f0d4"), ("melissa", "2941f4", "185dc4"), ("whisphai
 # Ruban jaune de l'accueil, projets hors études : (page, image, cadrage, largeur/hauteur de la photo)
 # Cadrage "50% 28%" : gauche-droite puis haut-bas (0% = haut, 100% = bas). Forme : 1 = carrée, plus de 1 = plus large.
 # Pour en ajouter un : une ligne ici et son titre "perso.<page>" dans textes.py.
-PERSO = [("other", "hi-be9b43", "50% 50%", 1.468), ("costume", "other-705b1b", "50% 28%", 1), ("atelier", "other-visage", "50% 40%", 1)]
+PERSO = [("other", "hi-be9b43", "50% 50%"), ("costume", "other-705b1b", "50% 28%"), ("atelier", "other-visage", "50% 40%")]
 # Hauteurs de départ corrigées à la main (le reste vient de positions.json)
 Y = {("aboutme", "b"): 296, ("aboutme", "c"): 535, ("aboutme", "title"): 91, ("tu_heal", "d"): 2154}
 # Largeurs maximales de quelques légendes (ordinateur, mobile)
@@ -389,9 +389,9 @@ class Page:
                        f'<span class="f cap" style="--x:{r[0]};--y:{r[1]};--w:{r[2]};--h:{r[3]};--mx:{n[0]};--my:{n[1]};--mw:{min(n[2], 316 - n[0])};--mh:{n[3]};z-index:{z}">'
                        f'<b>{title}</b>{sub}</span></a>')
         polaroids = []
-        for page, img, crop, ratio in PERSO:
+        for page, img, crop in PERSO:
             w, h = SIZES[img]
-            polaroids.append(f'<a class="polaroid" style="--r:{ratio}" href="{self.url(page)}"><img src="{self.up}assets/img/{img}.webp" '
+            polaroids.append(f'<a class="polaroid" href="{self.url(page)}"><img src="{self.up}assets/img/{img}.webp" '
                              f'width="{w}" height="{h}" style="object-position:{crop}" alt="" decoding="async"><b>{self.t("perso." + page)}</b></a>')
         band = (f'<section class="perso"><div><h2>{self.t("perso.title")}</h2><p class="sc">{self.t("perso.sub")}</p></div>'
                 f'<div class="polaroids">\n' + "\n".join(polaroids) + "\n</div></section>")
