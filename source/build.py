@@ -112,7 +112,7 @@ SECTIONS = {
         # Dessins de Linz : other-linz-1 à other-linz-10. Pour un 11e dessin, écrire range(1, 12).
         ("linz", [("carton", "linz", [f"linz-{n}" for n in range(1, 11)])]),
         ("earrings", [("objets", ["bo-clown", "bo-tubes", "bo-palette", "bo-lettre", "bo-cadre", "bo-livre"])]),
-        ("prints", [("tirages", [("calcots", [f"calcots-{n}" for n in range(2, 6)]), ("calcotets", [f"calcotets-{n}" for n in range(1, 5)])]),
+        ("prints", [("tirages", [("calcots", ["calcots-2", "calcots-1", "calcots-3", "calcots-5"]), ("calcotets", [f"calcotets-{n}" for n in range(1, 5)])]),
                     ("row", 155, ["mer", "meduse", "fls", "cbs"]), ("row", 185, ["poisson", "visage", "sac"])]),
     ],
     # ---- Maquillage artistique. Archive : (image, légende) ; "p1" est "other.p1" dans textes.py
