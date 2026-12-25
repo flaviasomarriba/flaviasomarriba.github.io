@@ -132,7 +132,7 @@ main{overflow-x:clip}
   .perso{padding-left:calc(var(--side) + 44*var(--u))}
   .page>.title{margin-bottom:calc(40*var(--u))}
   /* titre de l'accueil : `top` le monte ou le descend, `left` le décale */
-  .welcome{position:absolute;left:calc(66*var(--u));top:calc(381*var(--u));width:calc(350*var(--u));font-size:calc(45*var(--u));line-height:calc(45*var(--u));font-weight:400;letter-spacing:calc(-.8*var(--u))}
+  .welcome{position:absolute;left:calc(66*var(--u));top:calc(388*var(--u));width:calc(350*var(--u));font-size:calc(45*var(--u));line-height:calc(45*var(--u));font-weight:400;letter-spacing:calc(-.8*var(--u))}
   .cap b,.cap i{display:none}
   .card img{transition:opacity .3s ease-in-out}
   .card:hover img,.card:focus-visible img{opacity:.15}
