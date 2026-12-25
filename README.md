@@ -148,6 +148,8 @@ Toutes les sortes de blocs (rangée, photos superposées, colonnes, note…) son
 
 ## Accueil
 
+Sous chaque projet de l'accueil : le nom et une petite explication. Pour la changer, modifier la ligne `hi.<page>.type` dans `source/textes.py` (par exemple `hi.whisphair.type`), dans les 4 langues.
+
 `PERSO`, dans `source/build.py`, règle les vignettes du ruban jaune :
 
 ```python

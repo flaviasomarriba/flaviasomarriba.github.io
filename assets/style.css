@@ -69,6 +69,11 @@ main{overflow-x:clip}
 /* accueil */
 .cap b{display:block;font-weight:500;font-size:calc(24*var(--u));line-height:calc(24*var(--u));margin-bottom:calc(8*var(--u));text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:rgba(20,33,61,.3);text-underline-offset:calc(4*var(--u))}
 .cap span{display:block;font-style:italic;font-weight:400;font-size:calc(17*var(--u));line-height:calc(16*var(--u))}
+.cap i{display:block;font-weight:500;font-size:calc(17*var(--u));line-height:calc(18*var(--u));margin-bottom:calc(8*var(--u))}
+/* nom et petite explication sous chaque image (ordinateur) */
+.nom{position:absolute;left:calc(var(--x)*var(--u));top:calc((var(--y) + 4)*var(--u));width:calc((var(--w) + 20)*var(--u))}
+.nom b{display:block;font-weight:500;font-size:calc(17*var(--u));line-height:calc(18*var(--u))}
+.nom i{display:block;font-weight:400;font-size:calc(14*var(--u));line-height:calc(16*var(--u))}
 .cap span+span{margin-top:calc(14*var(--u))}
 .card:hover b{color:var(--accent)}
 
@@ -123,11 +128,12 @@ main{overflow-x:clip}
   .p-hi{--u:max(min(calc(100vw/1024),calc(100vh/624)),calc(100vw/1450));--side:calc((100vw - 1024*var(--u))/2)}
   .p-hi .head{left:var(--side);right:var(--side)}
   .home{min-height:100vh;display:flex;flex-direction:column;justify-content:space-between}
-  .home .g{height:calc(474*var(--u));top:calc(-25*var(--u));margin:0 var(--side) calc(-25*var(--u));flex:none}
+  .home .g{height:calc(540*var(--u));top:calc(-25*var(--u));margin:0 var(--side) calc(-25*var(--u));flex:none}
   .perso{padding-left:calc(var(--side) + 44*var(--u))}
   .page>.title{margin-bottom:calc(40*var(--u))}
   /* titre de l'accueil : `top` le monte ou le descend, `left` le décale */
-  .welcome{position:absolute;left:calc(66*var(--u));top:calc(325*var(--u));width:calc(350*var(--u));font-size:calc(45*var(--u));line-height:calc(45*var(--u));font-weight:400;letter-spacing:calc(-.8*var(--u))}
+  .welcome{position:absolute;left:calc(66*var(--u));top:calc(367*var(--u));width:calc(350*var(--u));font-size:calc(45*var(--u));line-height:calc(45*var(--u));font-weight:400;letter-spacing:calc(-.8*var(--u))}
+  .cap b,.cap i{display:none}
   .card img{transition:opacity .3s ease-in-out}
   .card:hover img,.card:focus-visible img{opacity:.15}
   .flip:hover>img,.flip:focus>img{opacity:.01}
@@ -136,7 +142,7 @@ main{overflow-x:clip}
 
 @media (max-width:700px){
   :root{--u:calc(100vw/320)}
-  .desk{display:none}
+  .desk,.nom{display:none}
   .head{position:absolute}
   .logo{top:calc(4*var(--u));left:50%}
   .langs{right:calc(20*var(--u));top:calc(66*var(--u));gap:calc(14*var(--u));font-size:calc(20*var(--u))}
@@ -182,6 +188,8 @@ main{overflow-x:clip}
   .tirage button{width:calc(28*var(--u));height:calc(34*var(--u))}
   .tirages~.row{display:grid;grid-template-columns:repeat(4,1fr);align-items:center;gap:calc(22*var(--u)) calc(14*var(--u));margin-top:calc(26*var(--u))}
   .tirages~.row>img{max-height:calc(110*var(--u));object-fit:contain;grid-column:span 2}
-  .cap b{line-height:calc(22*var(--u));margin-bottom:calc(8*var(--u))}
+  .cap b{line-height:calc(22*var(--u));margin-bottom:calc(6*var(--u))}
+  .cap i{margin-bottom:calc(5*var(--u))}
+  .cap span+span{margin-top:calc(7*var(--u))}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

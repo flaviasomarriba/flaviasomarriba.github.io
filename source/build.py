@@ -385,9 +385,12 @@ class Page:
                            lazy=False, alt="")
             title = html.escape(self.t(f"hi.{page}.t"), quote=False)
             sub = self.rich(self.t(f"hi.{page}"), "span") if f"hi.{page}" in T else ""
+            kind = html.escape(self.t(f"hi.{page}.type"), quote=False)
+            name = html.escape(self.t(f"hi.{page}.nom"), quote=False) if f"hi.{page}.nom" in T else title
+            under = f'<span class="nom" aria-hidden="true" style="--x:{q[0]};--y:{round(q[1] + q[3], 1)};--w:{q[2]}"><b>{name}</b><i>{kind}</i></span>'  # sous l'image, sur ordinateur
             out.append(f'<a class="card c-{page}" href="{self.url(page)}">{img}'
                        f'<span class="f cap" style="--x:{r[0]};--y:{r[1]};--w:{r[2]};--h:{r[3]};--mx:{n[0]};--my:{n[1]};--mw:{min(n[2], 316 - n[0])};--mh:{n[3]};z-index:{z}">'
-                       f'<b>{title}</b>{sub}</span></a>')
+                       f'<b>{title}</b><i>{kind}</i>{sub}</span>{under}</a>')
         polaroids = []
         for page, img, crop in PERSO:
             w, h = SIZES[img]
