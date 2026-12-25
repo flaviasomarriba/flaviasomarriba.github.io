@@ -151,7 +151,7 @@ Toutes les sortes de blocs (rangée, photos superposées, colonnes, note…) son
 `PERSO`, dans `source/build.py`, règle les vignettes du ruban jaune :
 
 ```python
-("costume", "other-705b1b", "50% 28%"),
+("costume", "other-705b1b", "50% 24%"),
 ```
 
 Dans l'ordre : la page, la photo (ici avec `other-`), et le cadrage (gauche-droite puis haut-bas : `50% 0%` montre le haut, `50% 100%` le bas). La hauteur du ruban vient de la taille des photos, `--ph`, dans `assets/style.css`.

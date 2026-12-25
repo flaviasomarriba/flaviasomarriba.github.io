@@ -72,16 +72,16 @@ main{overflow-x:clip}
 .cap span+span{margin-top:calc(14*var(--u))}
 .card:hover b{color:var(--accent)}
 
-/* ruban jaune : projets hors études. --ph = taille des photos : c'est elle qui donne la hauteur du ruban */
+/* ruban jaune : projets hors études. --ph = hauteur des photos, toutes de la même taille : c'est elle qui donne la hauteur du ruban */
 .perso{display:flex;align-items:center;gap:calc(24*var(--u));background:var(--accent);padding:calc(10*var(--u)) calc(24*var(--u)) calc(10*var(--u)) calc(44*var(--u))}
 .perso>div:first-child{flex:none;width:calc(272*var(--u))}
 .perso h2{font-weight:400;font-size:calc(27*var(--u));line-height:calc(30*var(--u));letter-spacing:calc(-.4*var(--u))}
 .perso .sc{color:var(--ink);font-size:calc(16*var(--u));margin-top:calc(2*var(--u))}
 .polaroids{--ph:calc(68*var(--u));display:flex;gap:calc(26*var(--u))}
 .polaroid{display:flex;align-items:center;gap:calc(12*var(--u))}
-.polaroid img{flex:none;box-sizing:content-box;width:var(--ph);height:var(--ph);border:calc(4*var(--u)) solid #fff;box-shadow:0 calc(1.5*var(--u)) calc(8*var(--u)) rgba(20,33,61,.28);transform:rotate(-2.5deg);transition:transform .25s}
+.polaroid img{flex:none;box-sizing:content-box;width:calc(1.2*var(--ph));height:var(--ph);border:calc(4*var(--u)) solid #fff;box-shadow:0 calc(1.5*var(--u)) calc(8*var(--u)) rgba(20,33,61,.28);transform:rotate(-2.5deg);transition:transform .25s}
 .polaroid:nth-child(2n) img{transform:rotate(2deg)}
-.polaroid b{font:italic 500 calc(15.5*var(--u))/calc(17*var(--u)) Bask,Baskerville,Georgia,serif;letter-spacing:0}
+.polaroid b{max-width:calc(130*var(--u));font:italic 500 calc(15.5*var(--u))/calc(17*var(--u)) Bask,Baskerville,Georgia,serif;letter-spacing:0}
 .polaroid:hover img,.polaroid:focus-visible img{transform:rotate(0) scale(1.05)}
 
 /* pages en sections : costume, atelier, maquillage */
@@ -163,7 +163,7 @@ main{overflow-x:clip}
   .perso{display:block;padding:calc(16*var(--u)) calc(20*var(--u)) calc(18*var(--u))}
   .perso>div:first-child{width:auto}
   .welcome{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .polaroids{--ph:calc(76*var(--u));margin-top:calc(14*var(--u));gap:0;justify-content:space-between}
+  .polaroids{--ph:calc(67*var(--u));margin-top:calc(14*var(--u));gap:0;justify-content:space-between}
   .polaroid{flex-direction:column;gap:calc(8*var(--u));width:calc(90*var(--u));text-align:center}
   .polaroid b{font-size:calc(14.5*var(--u));line-height:calc(15.5*var(--u))}
   .sec{display:block;order:4;margin:0 calc(20*var(--u)) calc(44*var(--u))}
