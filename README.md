@@ -154,6 +154,12 @@ Pour en ajouter une dans Atelier :
 
 Toutes les sortes de blocs (rangée, photos superposées, colonnes, note…) sont expliquées juste au-dessus de `SECTIONS`.
 
+## CV
+
+Le CV est `assets/cv/CV-Flavia-Luna-Somarriba.pdf`. Pour le mettre à jour, envoyer le nouveau PDF au même endroit avec **exactement le même nom** : le lien de la page « À propos » n'a pas à changer. Ne pas y laisser de numéro de téléphone, le site est public.
+
+Le texte du lien (« CV (PDF) ») est à la fin de chaque ligne de `aboutme.meta`, dans `source/textes.py`.
+
 ## Accueil
 
 La phrase sous le titre de l'accueil est `hi.phrase`, dans `source/textes.py`. La ligne en gras sous Ballad of a Frog est `hi.koi.expo`.

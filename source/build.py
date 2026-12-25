@@ -192,6 +192,8 @@ class Page:
             u = m[2]
             if u.startswith("@"):
                 return f'<a href="{self.url(u[1:])}">{m[1]}</a>'
+            if u.startswith("/"):  # fichier du site, par exemple le CV
+                u = self.up + u[1:]
             ext = "" if u.startswith("mailto:") else ' target="_blank" rel="noopener"'
             return f'<a href="{u}"{ext}>{m[1]}</a>'
 
