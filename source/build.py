@@ -84,6 +84,7 @@ PAGES = {
 #   ("carton", textes, images)       carton à dessins qu'on ouvre et qu'on feuillette (assets/carton.css et carton.js)
 #   ("carnets",)                      l'étagère de carnets, décrite dans CARNETS (assets/carnets.css et carnets.js)
 #   ("objets", images)               objets détourés, espacés régulièrement, sans légende
+#   ("mug",)                          le mug en 3D (assets/mug.css et mug.js)
 #   ("tirages", [(texte, images), ...])  un même tampon en plusieurs couleurs : on choisit le tirage sous l'image
 #   ("note", texte)
 # Une section sans contenu n'est simplement pas écrite ici.
@@ -112,6 +113,7 @@ SECTIONS = {
         # Dessins de Linz : other-linz-1 à other-linz-10. Pour un 11e dessin, écrire range(1, 12).
         ("linz", [("carton", "linz", [f"linz-{n}" for n in range(1, 11)])]),
         ("earrings", [("objets", ["bo-clown", "bo-tubes", "bo-palette", "bo-lettre", "bo-cadre", "bo-livre"])]),
+        ("ceramics", [("mug",)]),
         ("prints", [("tirages", [("calcots", ["calcots-2", "calcots-1", "calcots-3", "calcots-5"]), ("calcotets", [f"calcotets-{n}" for n in range(1, 5)])]),
                     ("row", 155, ["mer", "meduse", "fls", "cbs"]), ("row", 185, ["poisson", "visage", "sac"])]),
     ],
@@ -345,6 +347,8 @@ class Page:
                         f'<p class="aide-carnets"></p></div>{(ROOT / "source/signatures.svg").read_text().strip()}')
             if kind == "objets":
                 return '<div class="objets">' + "".join(self.pic(i) for i in b[1]) + "</div>"
+            if kind == "mug":
+                return f'<div class="mug">{self.pic("mug-fixe", alt="")}<canvas tabindex="0" role="img" aria-label="{html.escape(t("mug"))}"></canvas></div>'
             if kind == "tirages":
                 out = []
                 for key, ids in b[1]:
@@ -418,7 +422,7 @@ class Page:
         cur = lambda c: ' aria-current="page"' if c else ""
         langs = "".join(f'<a href="{self.url(self.page, l)}" hreflang="{l}" lang="{l}"{cur(l == self.lang)}>{l}</a>' for l in LANGS)
         extra = "".join(f'<link rel="stylesheet" href="{self.up}assets/{f}.css?v={VERSION}">\n<script src="{self.up}assets/{f}.js?v={VERSION}" defer></script>\n'
-                        for f, mark in (("carton", 'class="carton '), ("carnets", 'class="carnets"')) if mark in body)
+                        for f, mark in (("carton", 'class="carton '), ("carnets", 'class="carnets"'), ("mug", 'class="mug"')) if mark in body)
         e = html.escape
         og = "koi-e68ed7" if self.page == "koi" else "hi-a2dc0a"
         return f"""<!doctype html>
@@ -463,7 +467,7 @@ def webp_size(f):
 SIZES = {f.stem: webp_size(f) for f in (ROOT / "assets/img").glob("*.webp")}
 
 # Change avec le style ou le script, pour que les navigateurs ne gardent pas l'ancienne version
-VERSION = hashlib.md5(b"".join((ROOT / "assets" / f).read_bytes() for f in ("style.css", "site.js", "carton.css", "carton.js", "carnets.css", "carnets.js"))).hexdigest()[:8]
+VERSION = hashlib.md5(b"".join((ROOT / "assets" / f).read_bytes() for f in ("style.css", "site.js", "carton.css", "carton.js", "carnets.css", "carnets.js", "mug.css", "mug.js"))).hexdigest()[:8]
 
 if __name__ == "__main__":
     n = 0

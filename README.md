@@ -128,6 +128,14 @@ Un carnet dont la liste est vide (`pages=[]`) porte « Bientôt, des dessins à 
 
 Il n'y a pas de légende. La taille, l'espacement et l'ombre se règlent dans `assets/style.css`, à `.objets`.
 
+### Céramique (mug en 3D)
+
+- Vitesse et angle de départ : `VITESSE` et `DEPART`, en haut de `assets/mug.js`. Épaisseur de la peinture : `RELIEF`.
+- Taille : `width` de `.mug`, dans `assets/mug.css`.
+- Dessins : `assets/img/other-mug-tour.webp` (la tasse déroulée) et `other-mug-anse.webp` (l'anse).
+- Titre et phrase : `atelier.ceramics` dans `source/textes.py`.
+- `other-mug-fixe.webp` est l'image montrée quand le navigateur n'affiche pas la 3D.
+
 ### Estampage
 
 Dans `source/build.py`, chercher `"prints"`.

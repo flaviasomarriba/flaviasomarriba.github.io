@@ -1,0 +1,13 @@
+/* Mug en 3D de la page Atelier (voir mug.js) */
+/* taille : width ; place vide autour du mug : margin */
+.mug{position:relative;width:calc(600*var(--u));aspect-ratio:1.42;margin:calc(-46*var(--u)) 0 calc(-70*var(--u)) calc(-70*var(--u))}
+.mug img,.mug canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.mug canvas{cursor:grab;touch-action:pan-y;outline:0;opacity:0;transition:opacity .6s}
+.mug.vit canvas{opacity:1}
+.mug img{transition:opacity .3s .5s}
+.mug.vit img{opacity:0}
+.mug canvas.pris{cursor:grabbing}
+.mug canvas:focus-visible{outline:1px solid rgba(20,33,61,.45);outline-offset:-6px}
+@media (max-width:700px){
+  .mug{width:100%;aspect-ratio:1.12;margin:calc(-22*var(--u)) 0 calc(-20*var(--u))}
+}
