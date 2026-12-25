@@ -403,7 +403,7 @@ class Page:
         plain = re.sub(r"<[^>]+>", "", T[title_key][self.n]).replace("\n", " ") if not home else ""
         plain = {"abracadabra": "Abracadabra", "koi": "Ballad of a Frog"}.get(self.page, plain)
         self.name = plain or "Flavia Luna"
-        title = f"{plain} – Flavia Luna" if plain else "Flavia Luna – Portfolio"
+        title = f"{plain} – Flavia Luna" if plain else "Flavia Luna – " + ("Portfoli" if self.lang == "ca" else "Portfolio")
         body = self.home() if home else self.sections() if self.page in SECTIONS else self.body()
         desc = self.t("ui.desc")
         if f"{self.page}.a" in T or self.page == "koi":

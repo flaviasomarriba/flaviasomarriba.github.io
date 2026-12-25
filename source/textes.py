@@ -25,11 +25,11 @@ T = {
         "Portfolio of Flavia Luna: interactive design, creative technology, costumes and face painting.",
         "Portfolio de Flavia Luna : design interactif, technologies créatives, costumes et maquillage artistique.",
         "Portfolio de Flavia Luna: diseño interactivo, tecnología creativa, vestuario y maquillaje artístico.",
-        "Portfolio de Flavia Luna: disseny interactiu, tecnologia creativa, vestuari i maquillatge artístic.",
+        "Portfoli de Flavia Luna: disseny interactiu, tecnologia creativa, vestuari i maquillatge artístic.",
     ),
     # ------------------------------------------------------------ accueil
     "hi.welcome": ("Welcome to my website portfolio", "Bienvenue sur mon portfolio en ligne",
-                   "Te doy la bienvenida a mi portfolio", "Et dono la benvinguda al meu portfolio"),
+                   "Te doy la bienvenida a mi portfolio", "Benvingut al meu portfoli"),
     "hi.koi.t": ("Interactive Sky: Ballad of a Frog",) * 4,
     "hi.koi": ("1st & 2nd master year (2024-2025)\nExhibited Ars Electronica\n\nIndividual work",
                "1re et 2e année de master (2024-2025)\nExposé à Ars Electronica\n\nTravail individuel",
