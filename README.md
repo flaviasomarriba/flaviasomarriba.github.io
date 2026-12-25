@@ -156,6 +156,8 @@ Toutes les sortes de blocs (rangée, photos superposées, colonnes, note…) son
 
 ## Accueil
 
+La phrase sous le titre de l'accueil est `hi.phrase`, dans `source/textes.py`. La ligne en gras sous Ballad of a Frog est `hi.koi.expo`.
+
 Sous chaque projet de l'accueil : le nom et une petite explication. Pour la changer, modifier la ligne `hi.<page>.type` dans `source/textes.py` (par exemple `hi.whisphair.type`), dans les 4 langues.
 
 `PERSO`, dans `source/build.py`, règle les vignettes du ruban jaune :

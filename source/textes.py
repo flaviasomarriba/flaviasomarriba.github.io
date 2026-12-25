@@ -30,14 +30,20 @@ T = {
     # ------------------------------------------------------------ accueil
     "hi.welcome": ("Welcome to my website portfolio", "Bienvenue sur mon portfolio en ligne",
                    "Bienvenido a mi portfolio", "Benvingut al meu portfoli"),
+    # La phrase sous le titre de l'accueil
+    "hi.phrase": ("Interactive designer creating playful, caring experiences.",
+                  "Designer d’interaction, je crée des expériences ludiques et bienveillantes.",
+                  "Diseño interactivo: creo experiencias lúdicas y llenas de cuidado.",
+                  "Disseny interactiu: creo experiències lúdiques i plenes de cura."),
     # Pour chaque projet : .t = titre, .nom = titre court sous l'image (sinon .t), .type = petite explication, puis année et type de travail
     "hi.koi.nom": same("Ballad of a Frog"),
     "hi.koi.t": ("Interactive Sky: Ballad of a Frog",) * 4,
-    "hi.koi.type": ("Interactive art for hospitals", "Art interactif pour hôpitaux", "Arte interactivo para hospitales", "Art interactiu per a hospitals"),
-    "hi.koi": ("1st & 2nd master year (2024-2025)\nExhibited Ars Electronica\n\nIndividual work",
-               "1re et 2e année de master (2024-2025)\nExposé à Ars Electronica\n\nTravail individuel",
-               "1.º y 2.º de máster (2024-2025)\nExpuesto en Ars Electronica\n\nTrabajo individual",
-               "1r i 2n de màster (2024-2025)\nExposat a Ars Electronica\n\nTreball individual"),
+    "hi.koi.type": ("Interactive art, tested in a hospital", "Art interactif, testé à l’hôpital", "Arte interactivo, probado en un hospital", "Art interactiu, provat en un hospital"),
+    "hi.koi.expo": ("Exhibited at Ars Electronica 2024 & 2025", "Exposé à Ars Electronica 2024 et 2025", "Expuesto en Ars Electronica 2024 y 2025", "Exposat a Ars Electronica 2024 i 2025"),  # troisième ligne, en gras
+    "hi.koi": ("1st & 2nd master year (2024-2025)\n\nIndividual work",
+               "1re et 2e année de master (2024-2025)\n\nTravail individuel",
+               "1.º y 2.º de máster (2024-2025)\n\nTrabajo individual",
+               "1r i 2n de màster (2024-2025)\n\nTreball individual"),
     "hi.melissa.t": same("Mélissa"),
     "hi.melissa.type": ("Desk", "Bureau", "Escritorio", "Escriptori"),
     "hi.melissa": ("3rd bachelor year (Politecnico di Milano)\n(2022)\n\nCollaborative work with il Polo Formativo",
