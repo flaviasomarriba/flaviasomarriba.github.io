@@ -256,10 +256,10 @@ T = {
     "abracadabra.f": ("Here is the promotional video!", "Voici la vidéo promotionnelle !", "¡Aquí está el vídeo promocional!", "Aquí hi ha el vídeo promocional!"),
     # ------------------------------------------------------------ whisphair
     "whisphair.title": same("Whisphair"),
-    "whisphair.meta": ("~date~\n1st master year (2024)\n\n~collaborative work~\nwith Camilla Scholz, Lilly Stelzer and Lucia Claus",
-                       "~date~\n1re année de master (2024)\n\n~travail collectif~\navec Camilla Scholz, Lilly Stelzer et Lucia Claus",
-                       "~fecha~\n1.º de máster (2024)\n\n~trabajo colaborativo~\ncon Camilla Scholz, Lilly Stelzer y Lucia Claus",
-                       "~data~\n1r de màster (2024)\n\n~treball col·laboratiu~\namb Camilla Scholz, Lilly Stelzer i Lucia Claus"),
+    "whisphair.meta": ("~date~\n1st master year (2024)\n\n~collaborative work~\nwith Camila Scholz, Lilly Stelzer and Lucia Claus",
+                       "~date~\n1re année de master (2024)\n\n~travail collectif~\navec Camila Scholz, Lilly Stelzer et Lucia Claus",
+                       "~fecha~\n1.º de máster (2024)\n\n~trabajo colaborativo~\ncon Camila Scholz, Lilly Stelzer y Lucia Claus",
+                       "~data~\n1r de màster (2024)\n\n~treball col·laboratiu~\namb Camila Scholz, Lilly Stelzer i Lucia Claus"),
     "whisphair.a": (
         "This project aims to increase the ability to soothe oneself by offering different tactile experiences coupled with an audible output that adapts to your interaction.\nIt allows you to better your self-soothing behaviour in the form of an accessory that can be worn in your everyday life.",
         "Ce projet vise à renforcer la capacité à s'apaiser soi-même en proposant différentes expériences tactiles associées à un retour sonore qui s'adapte à votre interaction.\nIl vous aide à mieux vous apaiser grâce à un accessoire qui se porte au quotidien.",
